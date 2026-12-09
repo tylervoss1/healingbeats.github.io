@@ -59,13 +59,6 @@ problems:
         Hospital stays are isolating. Loneliness, anxiety and pain can leave a
         person feeling reduced to a diagnosis.
       answer: A song they chose, and someone who stays to hear why.
-    - who: Volunteers
-      problem: >-
-        Many volunteers walk into a patient’s room not knowing what to say or
-        do.
-      answer: >-
-        The music starts the conversation, and training builds confidence at the
-        bedside.
     - who: Nurses
       problem: >-
         Nurses are stretched thin, and emotional and social needs take time they
@@ -73,6 +66,13 @@ problems:
       answer: >-
         Volunteers meet those needs and offer distraction during routine
         procedures.
+    - who: Volunteers
+      problem: >-
+        Many volunteers walk into a patient’s room not knowing what to say or
+        do.
+      answer: >-
+        The music starts the conversation, and training builds confidence at the
+        bedside.
 hospitals:
   heading:
     text: Your program.
