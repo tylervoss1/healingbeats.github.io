@@ -1,0 +1,1053 @@
+# Pages CMS configuration: what Jake can edit at https://app.pagescms.org
+# Docs: https://pagescms.org/docs/configuration/
+#
+# The site checks every saved value again at build time (src/content.config.ts).
+# Keep `maxlength`, `required` and list limits here in step with that file.
+
+media:
+  - name: photos
+    label: Photos
+    icon: Image01
+    input: src/assets/uploads
+    output: /src/assets/uploads
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+
+components:
+  headline:
+    type: object
+    label: Headline
+    required: true
+    fields:
+      - name: text
+        label: Headline
+        type: string
+        required: true
+        options: { maxlength: 40 }
+      - name: highlight
+        label: Highlighted words
+        description: Optional. Shown right after the headline in the accent colour (yellow or red, depending on the section).
+        type: string
+        options: { maxlength: 40 }
+
+  seo:
+    type: object
+    label: Search and sharing
+    description: How this page appears in Google results and when the link is shared.
+    required: true
+    fields:
+      - name: title
+        label: Page title
+        description: Shown in the browser tab and as the blue link in Google. Keep under 60 characters if you can.
+        type: string
+        required: true
+        options: { maxlength: 80 }
+      - name: description
+        label: Short description
+        description: The grey text under the link in Google. One or two sentences.
+        type: text
+        required: true
+        options: { maxlength: 200 }
+
+  titled_item:
+    type: object
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        options: { maxlength: 50 }
+      - name: body
+        label: Text
+        type: text
+        required: true
+        options: { maxlength: 260 }
+
+  problem_item:
+    type: object
+    fields:
+      - name: who
+        label: Who
+        description: One or two words, set very large. For example "Patients".
+        type: string
+        required: true
+        options: { maxlength: 20 }
+      - name: problem
+        label: The problem
+        type: text
+        required: true
+        options: { maxlength: 200 }
+      - name: answer
+        label: How Healing Beats helps
+        description: Shown in bold with an arrow.
+        type: text
+        required: true
+        options: { maxlength: 160 }
+
+  figure_item:
+    type: object
+    fields:
+      - name: value
+        label: Number
+        description: For example "2,000+". Keep it short.
+        type: string
+        required: true
+        options: { maxlength: 8 }
+      - name: label
+        label: What it counts
+        description: For example "hours with patients".
+        type: string
+        required: true
+        options: { maxlength: 30 }
+
+  page_hero:
+    type: object
+    label: Top of the page
+    required: true
+    fields:
+      - name: heading
+        component: headline
+        label: Big headline
+      - name: intro
+        label: Sentence under the headline
+        type: text
+        required: true
+        options: { maxlength: 240 }
+      - name: button
+        label: Button label
+        description: The yellow button that jumps down the page. Keep under 20 characters.
+        type: string
+        required: true
+        options: { maxlength: 24 }
+
+  form_section:
+    type: object
+    required: true
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+        options: { maxlength: 40 }
+      - name: intro
+        label: Sentence beside the form
+        type: text
+        required: true
+        options: { maxlength: 200 }
+      - name: button
+        label: Send button label
+        type: string
+        required: true
+        options: { maxlength: 24 }
+      - name: success_title
+        label: Thank-you heading
+        description: Shown after someone sends the form.
+        type: string
+        required: true
+        options: { maxlength: 60 }
+      - name: success_body
+        label: Thank-you message
+        type: text
+        required: true
+        options: { maxlength: 200 }
+
+content:
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home page
+        icon: Home01
+        type: file
+        path: src/content/pages/home.yml
+        operations: { delete: false }
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            required: true
+            fields:
+              - name: line_one
+                label: Headline, first line
+                description: White. Keep under 20 characters so it stays on one line on big screens.
+                type: string
+                required: true
+                options: { maxlength: 24 }
+              - name: line_two
+                label: Headline, second line
+                description: Yellow. Keep under 20 characters.
+                type: string
+                required: true
+                options: { maxlength: 24 }
+              - name: intro
+                label: Sentence under the headline
+                type: text
+                required: true
+                options: { maxlength: 200 }
+              - name: hospital_button
+                label: Button for hospitals
+                type: string
+                required: true
+                options: { maxlength: 40 }
+              - name: volunteer_button
+                label: Button for volunteers
+                type: string
+                required: true
+                options: { maxlength: 40 }
+              - name: photo
+                label: Background photo
+                description: Shown in red and grey behind the headline. Use a wide photo at least 1600 pixels across, with no patient faces.
+                type: image
+                required: true
+                options: { media: photos }
+              - name: photo_alt
+                label: Photo description
+                description: Describe the photo for people who can't see it, in one sentence.
+                type: string
+                required: true
+                options: { maxlength: 160 }
+              - name: photo_credit
+                label: Photo credit
+                description: 'Optional. For example "Photo: UnityPoint Health".'
+                type: string
+                options: { maxlength: 60 }
+          - name: film
+            label: The film
+            description: The video itself is set in Site settings.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: Sentence beside the film
+                type: text
+                required: true
+                options: { maxlength: 200 }
+          - name: visit
+            label: How a visit works
+            description: These steps also appear on the Volunteer and About pages.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                label: Headline
+                type: string
+                required: true
+                options: { maxlength: 40 }
+              - name: steps
+                label: Steps
+                component: titled_item
+                list:
+                  min: 2
+                  max: 5
+                  collapsible: { collapsed: true, summary: '{index}. {title}' }
+          - name: proof
+            label: Numbers and the Stardust story
+            type: object
+            required: true
+            fields:
+              - name: stats
+                label: Big numbers
+                description: Also shown on the For Hospitals page.
+                component: figure_item
+                list:
+                  min: 1
+                  max: 4
+                  collapsible: { collapsed: true, summary: '{value} {label}' }
+              - name: story
+                label: Patient story
+                description: Also used on the Donate page.
+                type: object
+                required: true
+                fields:
+                  - name: song
+                    label: Song
+                    description: Shown on the round record label. Under 10 characters looks best.
+                    type: string
+                    required: true
+                    options: { maxlength: 20 }
+                  - name: artist
+                    label: Artist
+                    type: string
+                    required: true
+                    options: { maxlength: 40 }
+                  - name: year
+                    label: Year
+                    type: number
+                    required: true
+                    options: { min: 1900, max: 2100 }
+                  - name: setting
+                    label: Where it happened
+                    description: For example "Medical-surgical unit, Michigan". Also printed around the record label.
+                    type: string
+                    required: true
+                    options: { maxlength: 50 }
+                  - name: intro
+                    label: The story, in a sentence or two
+                    type: text
+                    required: true
+                    options: { maxlength: 300 }
+                  - name: quote
+                    label: What the patient said
+                    description: Without quotation marks; the site adds them. Under 120 characters reads best, because quotes are set very large.
+                    type: text
+                    required: true
+                    options: { maxlength: 180 }
+          - name: problems
+            label: Three problems, one program
+            description: Also shown on the About page.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: items
+                label: The three columns
+                component: problem_item
+                list:
+                  min: 3
+                  max: 3
+                  collapsible: { collapsed: true, summary: '{who}' }
+          - name: hospitals
+            label: For hospitals section
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: Paragraph
+                type: text
+                required: true
+                options: { maxlength: 300 }
+              - name: included
+                label: What's included (ticked list)
+                type: string
+                list: { min: 1, max: 6 }
+                options: { maxlength: 120 }
+              - name: button
+                label: Button label
+                type: string
+                required: true
+                options: { maxlength: 24 }
+              - name: quote
+                label: Quote
+                description: Without quotation marks. Under 120 characters reads best.
+                type: text
+                required: true
+                options: { maxlength: 180 }
+              - name: quote_caption
+                label: Line under the quote
+                type: string
+                required: true
+                options: { maxlength: 80 }
+          - name: volunteers
+            label: For volunteers section
+            description: The quote beside it comes from the first volunteer story with "Show on home page" switched on.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: Paragraph
+                type: text
+                required: true
+                options: { maxlength: 300 }
+              - name: button
+                label: Button label
+                type: string
+                required: true
+                options: { maxlength: 24 }
+          - name: closing
+            label: Donate band at the bottom
+            type: object
+            required: true
+            fields:
+              - name: heading
+                label: Headline
+                type: string
+                required: true
+                options: { maxlength: 40 }
+              - name: body
+                label: Paragraph
+                type: text
+                required: true
+                options: { maxlength: 300 }
+              - name: button
+                label: Button label
+                type: string
+                required: true
+                options: { maxlength: 24 }
+          - name: seo
+            component: seo
+
+      - name: hospitals
+        label: For Hospitals
+        icon: Hospital01
+        type: file
+        path: src/content/pages/hospitals.yml
+        operations: { delete: false }
+        fields:
+          - name: hero
+            component: page_hero
+          - name: solves
+            label: What it solves
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: items
+                label: The three columns
+                component: problem_item
+                list:
+                  min: 3
+                  max: 3
+                  collapsible: { collapsed: true, summary: '{who}' }
+          - name: included
+            label: What's included
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: items
+                label: Items
+                component: titled_item
+                list:
+                  min: 1
+                  max: 6
+                  collapsible: { collapsed: true, summary: '{title}' }
+          - name: timeline
+            label: From first call to first visit
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: steps
+                label: Steps
+                component: titled_item
+                list:
+                  min: 3
+                  max: 5
+                  collapsible: { collapsed: true, summary: '{index}. {title}' }
+          - name: white_label
+            label: It carries your name
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: First paragraph
+                type: text
+                required: true
+                options: { maxlength: 300 }
+              - name: body
+                label: Second paragraph
+                description: Optional.
+                type: text
+                options: { maxlength: 300 }
+          - name: results
+            label: Results
+            description: The big numbers at the top of this section are edited on the Home page.
+            type: object
+            required: true
+            fields:
+              - name: year_heading
+                label: Heading for the one-year figures
+                type: string
+                required: true
+                options: { maxlength: 60 }
+              - name: year_figures
+                label: One-year figures
+                component: figure_item
+                list:
+                  min: 1
+                  max: 4
+                  collapsible: { collapsed: true, summary: '{value} {label}' }
+              - name: note
+                label: Small note under the figures
+                description: Optional. For example where the figures come from.
+                type: string
+                options: { maxlength: 120 }
+              - name: history
+                label: Timeline of the program
+                type: object
+                list:
+                  min: 1
+                  max: 6
+                  collapsible: { collapsed: true, summary: '{year}: {text}' }
+                fields:
+                  - name: year
+                    label: Year
+                    type: string
+                    required: true
+                    options: { maxlength: 8 }
+                  - name: text
+                    label: What happened
+                    type: text
+                    required: true
+                    options: { maxlength: 160 }
+              - name: partners_heading
+                label: Heading above the partner hospitals
+                description: Only shown once a partner hospital is switched on under Lists, Partner hospitals.
+                type: string
+                required: true
+                options: { maxlength: 40 }
+          - name: faq
+            label: Questions section
+            description: The questions themselves are under Lists, Hospital questions.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+          - name: inquiry
+            label: Inquiry form
+            component: form_section
+          - name: seo
+            component: seo
+
+      - name: volunteer
+        label: Volunteer
+        icon: UserGroup
+        type: file
+        path: src/content/pages/volunteer.yml
+        operations: { delete: false }
+        fields:
+          - name: hero
+            component: page_hero
+          - name: shift
+            label: What a shift is like
+            description: The three steps come from the Home page, How a visit works.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: Sentence beside the steps
+                type: text
+                required: true
+                options: { maxlength: 240 }
+              - name: after
+                label: Paragraph under the steps
+                description: Optional.
+                type: text
+                options: { maxlength: 400 }
+          - name: training
+            label: Training
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: Sentence beside the list
+                type: text
+                required: true
+                options: { maxlength: 240 }
+              - name: topics
+                label: Training topics
+                component: titled_item
+                list:
+                  min: 1
+                  max: 6
+                  collapsible: { collapsed: true, summary: '{title}' }
+          - name: who
+            label: Who it's for
+            description: The quote beside this list is the first volunteer story under Lists, Volunteer stories.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: items
+                label: Items
+                component: titled_item
+                list:
+                  min: 1
+                  max: 5
+                  collapsible: { collapsed: true, summary: '{title}' }
+          - name: stories
+            label: More volunteer stories
+            description: This heading only appears once there are two or more volunteer stories switched on.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+          - name: where
+            label: Where you can serve
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: First paragraph
+                type: text
+                required: true
+                options: { maxlength: 400 }
+              - name: note
+                label: Small note
+                description: Optional.
+                type: string
+                options: { maxlength: 120 }
+              - name: body
+                label: Second paragraph
+                description: Optional.
+                type: text
+                options: { maxlength: 300 }
+              - name: link_label
+                label: Link to the For Hospitals page
+                type: string
+                required: true
+                options: { maxlength: 60 }
+          - name: signup
+            label: Sign-up form
+            component: form_section
+          - name: seo
+            component: seo
+
+      - name: donate
+        label: Donate
+        icon: FavouriteCircle
+        type: file
+        path: src/content/pages/donate.yml
+        operations: { delete: false }
+        fields:
+          - name: hero
+            component: page_hero
+          - name: funds
+            label: What your gift funds
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: items
+                label: Items
+                component: titled_item
+                list:
+                  min: 1
+                  max: 5
+                  collapsible: { collapsed: true, summary: '{title}' }
+          - name: story
+            label: Patient story
+            description: The song, quote and record label come from the Home page, Numbers and the Stardust story.
+            type: object
+            required: true
+            fields:
+              - name: intro
+                label: The story, in a sentence or two
+                type: text
+                required: true
+                options: { maxlength: 300 }
+          - name: give
+            label: Donate section
+            description: The donation form itself is switched on in Site settings.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+                options: { maxlength: 40 }
+              - name: intro
+                label: Sentence
+                type: text
+                required: true
+                options: { maxlength: 200 }
+          - name: giving_soon
+            label: Until online giving is set up
+            description: Shown in place of the donation form while Site settings has no donation link.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+                options: { maxlength: 60 }
+              - name: body
+                label: Sentence
+                type: text
+                required: true
+                options: { maxlength: 200 }
+              - name: button
+                label: Email button label
+                type: string
+                required: true
+                options: { maxlength: 24 }
+          - name: seo
+            component: seo
+
+      - name: about
+        label: About
+        icon: InformationCircle
+        type: file
+        path: src/content/pages/about.yml
+        operations: { delete: false }
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+                label: Big headline
+              - name: intro
+                label: Sentence under the headline
+                type: text
+                required: true
+                options: { maxlength: 240 }
+          - name: story
+            label: How it started
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: First paragraph (larger)
+                type: text
+                required: true
+                options: { maxlength: 400 }
+              - name: paragraphs
+                label: More paragraphs
+                type: text
+                list: { max: 8 }
+                options: { maxlength: 800 }
+              - name: note
+                label: Small note at the end
+                description: Optional.
+                type: string
+                options: { maxlength: 120 }
+          - name: visit
+            label: How a visit works
+            description: The steps come from the Home page; the film from Site settings.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+          - name: problems
+            label: Three problems, one program
+            description: The three columns come from the Home page.
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+          - name: hospitals
+            label: Built for hospitals
+            type: object
+            required: true
+            fields:
+              - name: heading
+                component: headline
+              - name: intro
+                label: Paragraph
+                type: text
+                required: true
+                options: { maxlength: 400 }
+          - name: closing
+            label: Band at the bottom
+            type: object
+            required: true
+            fields:
+              - name: heading
+                label: Headline
+                type: string
+                required: true
+                options: { maxlength: 40 }
+              - name: body
+                label: Paragraph
+                type: text
+                required: true
+                options: { maxlength: 300 }
+              - name: button
+                label: Button label
+                type: string
+                required: true
+                options: { maxlength: 24 }
+          - name: seo
+            component: seo
+
+  - name: site
+    label: Site settings
+    icon: Settings01
+    type: file
+    path: src/content/site.yml
+    operations: { delete: false }
+    fields:
+      - name: name
+        label: Organization name
+        type: string
+        required: true
+        options: { maxlength: 60 }
+      - name: short_name
+        label: Short name
+        type: string
+        required: true
+        options: { maxlength: 30 }
+      - name: mission
+        label: Mission
+        description: Shown in the footer of every page.
+        type: text
+        required: true
+        options: { maxlength: 160 }
+      - name: email
+        label: Contact email
+        description: Shown in the footer and used by the "Email to donate" button.
+        type: string
+        required: true
+        pattern:
+          regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          message: Enter a full email address, like name@example.org.
+      - name: ein
+        label: EIN
+        type: string
+        required: true
+        options: { maxlength: 20 }
+      - name: founder
+        label: Founder
+        description: Shown in the footer as "…, founder". For example "Jake Nitzkin, RN".
+        type: string
+        required: true
+        options: { maxlength: 60 }
+      - name: donation
+        label: Online giving
+        type: object
+        fields:
+          - name: provider
+            label: Provider
+            description: For example Zeffy, Givebutter, Donorbox or PayPal Giving Fund. For your own reference.
+            type: string
+            options: { maxlength: 40 }
+          - name: url
+            label: Donation form link
+            description: Paste the embed link from the provider. While this is empty, the Donate page shows "Email to donate" instead. Ask Tyler before changing it.
+            type: string
+            pattern:
+              regex: '^https://\S+$'
+              message: The link must start with https://
+      - name: form_endpoint
+        label: Form address (Formspree)
+        description: Where the website's forms send their messages. Ask Tyler before changing it; while it's empty the forms show your email instead.
+        type: string
+        pattern:
+          regex: '^https://\S+$'
+          message: The address must start with https://
+      - name: film
+        label: The film
+        description: Shown on the Home and About pages.
+        type: object
+        required: true
+        fields:
+          - name: youtube_id
+            label: YouTube video ID
+            description: The 11 characters after "v=" in the YouTube link.
+            type: string
+            required: true
+            pattern:
+              regex: '^[A-Za-z0-9_-]{11}$'
+              message: Use the 11-character video ID from the YouTube link (the part after "v=").
+          - name: thumbnail
+            label: Picture shown before it plays
+            description: A wide photo, at least 1280 pixels across.
+            type: image
+            required: true
+            options: { media: photos }
+          - name: thumbnail_alt
+            label: Picture description
+            description: Describe the picture for people who can't see it.
+            type: string
+            required: true
+            options: { maxlength: 160 }
+          - name: play_label
+            label: Play button text
+            type: string
+            required: true
+            options: { maxlength: 24 }
+          - name: length_note
+            label: Line under the play button
+            type: string
+            required: true
+            options: { maxlength: 40 }
+          - name: credit
+            label: Credit under the film
+            type: string
+            required: true
+            options: { maxlength: 60 }
+
+  - name: lists
+    label: Lists
+    type: group
+    items:
+      - name: stories
+        label: Volunteer stories
+        icon: Quote
+        type: collection
+        path: src/content/stories
+        format: yaml
+        filename: '{fields.role}-{fields.place}-{fields.year}.yml'
+        create: { label: Add a story }
+        view:
+          fields: [role, first_name, place, year, visible, show_on_home, order]
+          primary: role
+          sort: [order, year]
+          default: { sort: order, order: asc }
+        fields:
+          - name: first_name
+            label: First name
+            description: Optional. Leave blank to keep the volunteer anonymous.
+            type: string
+            options: { maxlength: 30 }
+          - name: role
+            label: Role or school
+            description: For example "Undergraduate volunteer" or "Nursing student, UW–Madison".
+            type: string
+            required: true
+            options: { maxlength: 50 }
+          - name: place
+            label: Location
+            description: City or state, for example "Wisconsin".
+            type: string
+            required: true
+            options: { maxlength: 40 }
+          - name: year
+            label: Year
+            type: number
+            required: true
+            options: { min: 2000, max: 2100 }
+          - name: quote
+            label: Quote
+            description: Their words, without quotation marks. Under 120 characters reads best, because quotes are set very large.
+            type: text
+            required: true
+            options: { maxlength: 180 }
+          - name: story
+            label: Story
+            description: Optional. A sentence or short paragraph shown with the quote.
+            type: text
+            options: { maxlength: 500 }
+          - name: photo
+            label: Photo
+            description: Optional. A square photo of the volunteer, at least 400 pixels across. Never a photo of a patient. With no photo, the site shows the Healing Beats record mark.
+            type: image
+            options: { media: photos }
+          - name: photo_alt
+            label: Photo description
+            description: Required if you add a photo. Describe it for people who can't see it, for example "Maya smiling in a hospital hallway".
+            type: string
+            options: { maxlength: 160 }
+          - name: show_on_home
+            label: Show on home page
+            description: The first story (by sort order) with this on appears on the Home page.
+            type: boolean
+            default: false
+          - name: visible
+            label: Show on the website
+            description: Switch off to hide this story without deleting it.
+            type: boolean
+            default: true
+          - name: order
+            label: Sort order
+            description: Lower numbers come first. The first story also appears on the Volunteer page.
+            type: number
+            default: 10
+
+      - name: partners
+        label: Partner hospitals
+        icon: Hospital02
+        type: collection
+        path: src/content/partners
+        format: yaml
+        filename: '{primary}.yml'
+        create: { label: Add a hospital }
+        view:
+          fields: [name, city, visible, order]
+          primary: name
+          sort: [order, name]
+          default: { sort: order, order: asc }
+        fields:
+          - name: name
+            label: Hospital name
+            description: Only add a hospital once it has agreed to be named.
+            type: string
+            required: true
+            options: { maxlength: 80 }
+          - name: city
+            label: City and state
+            type: string
+            required: true
+            options: { maxlength: 60 }
+          - name: logo
+            label: Logo
+            description: Optional. PNG with a transparent or white background works best.
+            type: image
+            options: { media: photos }
+          - name: logo_alt
+            label: Logo description
+            description: Optional. Leave blank to use "[hospital name] logo".
+            type: string
+            options: { maxlength: 120 }
+          - name: visible
+            label: Show on the website
+            type: boolean
+            default: true
+          - name: order
+            label: Sort order
+            description: Lower numbers come first.
+            type: number
+            default: 10
+
+      - name: faqs
+        label: Hospital questions
+        icon: HelpCircle
+        type: collection
+        path: src/content/faqs
+        format: yaml
+        filename: '{primary}.yml'
+        create: { label: Add a question }
+        view:
+          fields: [question, visible, order]
+          primary: question
+          sort: [order, question]
+          default: { sort: order, order: asc }
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+            options: { maxlength: 100 }
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+            options: { maxlength: 600 }
+          - name: order
+            label: Sort order
+            description: Lower numbers come first. The first question starts open on the page.
+            type: number
+            default: 10
+          - name: visible
+            label: Show on the website
+            type: boolean
+            default: true
