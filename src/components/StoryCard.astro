@@ -1,0 +1,71 @@
+---
+/**
+ * One volunteer story in the "More from our volunteers" grid.
+ * With no photo it shows the Healing Beats record mark instead.
+ */
+import { Image } from 'astro:assets';
+import { photo, storyByline, type Story } from '../lib/content';
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+---
+<figure class="story">
+  {story.photo ? (
+    <Image class="story__photo" src={photo(story.photo)} alt={story.photo_alt ?? ''} widths={[160, 320]} sizes="6rem" quality={70} />
+  ) : (
+    <span class="story__photo story__photo--none" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3A13 13 0 1 1 8.4 26.5L4 29l1.2-5.8A13 13 0 0 1 16 3z" /><circle cx="16" cy="16" r="4.4" fill="var(--red)" /><circle cx="16" cy="16" r="1.3" fill="currentColor" /></svg>
+    </span>
+  )}
+  <blockquote>
+    <p class="story__quote">“{story.quote}”</p>
+    {story.story && <p class="story__text">{story.story}</p>}
+  </blockquote>
+  <figcaption class="story__by">{storyByline(story)}</figcaption>
+</figure>
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    margin: 0;
+  }
+  .story blockquote {
+    margin: 0;
+  }
+  .story :global(.story__photo) {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--red);
+  }
+  .story__photo--none {
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: var(--ivory);
+  }
+  .story__photo--none svg {
+    width: 58%;
+    height: 58%;
+  }
+  .story__quote {
+    font-stretch: 68%;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+    line-height: 1.05;
+    color: var(--red);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .story__text {
+    margin-top: var(--s-3);
+    max-width: var(--measure);
+  }
+  .story__by {
+    font-weight: 600;
+  }
+</style>

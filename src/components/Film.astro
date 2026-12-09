@@ -5,16 +5,17 @@
  */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import still from '../assets/uploads/film-still.jpg';
-import { SITE } from '../config';
-const watchUrl = `https://www.youtube.com/watch?v=${SITE.youtubeId}`;
+import { getSingle, photo } from '../lib/content';
+const { film } = await getSingle('site');
+const still = photo(film.thumbnail);
+const watchUrl = `https://www.youtube.com/watch?v=${film.youtube_id}`;
 ---
 <figure class="film">
-  <div class="film__frame" data-film={SITE.youtubeId}>
+  <div class="film__frame" data-film={film.youtube_id}>
     <a class="film__play" href={watchUrl} data-play>
       <Image
         src={still}
-        alt="Still from the film: a Healing Beats volunteer knocks on a patient’s door."
+        alt={film.thumbnail_alt}
         widths={[480, 800, 1280]}
         sizes="(min-width: 56.25em) 55vw, 100vw"
         loading="lazy"
@@ -22,13 +23,13 @@ const watchUrl = `https://www.youtube.com/watch?v=${SITE.youtubeId}`;
       />
       <span class="film__key"><Icon name="play" /></span>
       <span class="film__meta">
-        <strong>Play the film</strong>
-        <span>76 seconds, with sound</span>
+        <strong>{film.play_label}</strong>
+        <span>{film.length_note}</span>
       </span>
     </a>
     <div class="film__screen" hidden></div>
   </div>
-  <figcaption class="film__credit">A film by UnityPoint Health</figcaption>
+  <figcaption class="film__credit">{film.credit}</figcaption>
 </figure>
 
 <style>

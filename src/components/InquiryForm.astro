@@ -6,7 +6,7 @@
  * fails or the visitor is offline.
  */
 import Icon from './Icon.astro';
-import { FORM_ENDPOINT, SITE } from '../config';
+import { getSingle } from '../lib/content';
 interface Props {
   /** Shown in the email subject so the three forms can be told apart. */
   subject: string;
@@ -15,9 +15,11 @@ interface Props {
   successBody: string;
 }
 const { subject, submitLabel, successTitle, successBody } = Astro.props;
-const connected = FORM_ENDPOINT !== '';
+const site = await getSingle('site');
+const endpoint = site.form_endpoint ?? '';
+const connected = endpoint !== '';
 ---
-<form class="form" method="post" action={connected ? FORM_ENDPOINT : undefined} data-form data-connected={connected ? 'true' : 'false'}>
+<form class="form" method="post" action={connected ? endpoint : undefined} data-form data-connected={connected ? 'true' : 'false'}>
   <input type="hidden" name="_subject" value={subject} />
   <p class="form__trap" aria-hidden="true">
     <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
@@ -33,7 +35,7 @@ const connected = FORM_ENDPOINT !== '';
     <span data-submit-text>{submitLabel}</span>
     <Icon name="arrow" />
   </button>
-  <p class="form__alt">Or email <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`}>{SITE.email}</a></p>
+  <p class="form__alt">Or email <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{site.email}</a></p>
 </form>
 
 <div class="form-done" data-done hidden tabindex="-1">

@@ -1,39 +1,38 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import StepList from '../components/StepList.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import FormField from '../components/FormField.astro';
 import Icon from '../components/Icon.astro';
+import Headline from '../components/Headline.astro';
+import StoryCard from '../components/StoryCard.astro';
 import { url, ROUTES } from '../lib/url';
-import { VISIT_STEPS, TRAINING_TOPICS, STUDENT } from '../data/facts';
+import { getSingle, getStories, photo, storyByline } from '../lib/content';
 
-const whoFor = [
-  { title: 'College and pre-health students', body: 'Real time with patients, before the white coat.' },
-  { title: 'Community members', body: 'Anyone with a free afternoon and a good ear.' },
-  { title: 'No musical skill needed', body: 'The patient’s song plays from a phone or tablet. You bring the company.' },
-];
+const page = await getSingle('volunteer');
+const home = await getSingle('home');
+const { hero, shift, training, who, stories: storiesCopy, where, signup } = page;
+const [lead, ...more] = await getStories();
 ---
-<Base
-  title="Volunteer"
-  description="Volunteer at the hospital bedside with Healing Beats: knock, ask what the patient would like to hear, play it, and stay for the story. See what a shift is like and sign up."
->
+<Base title={page.seo.title} description={page.seo.description}>
   <PageHero
-    title="Volunteer"
-    lit="at the bedside."
-    lede="You knock, ask what they would like to hear, press play, and stay for the story. We train you for every part of it."
-    action={{ href: '#interest', label: 'Volunteer' }}
+    title={hero.heading.text}
+    lit={hero.heading.highlight}
+    lede={hero.intro}
+    action={{ href: '#interest', label: hero.button }}
   />
 
   <section class="section on-ivory">
     <div class="wrap split">
       <div class="stack sticky">
-        <h2 data-reveal>What a shift <span class="lit">is like</span></h2>
-        <p class="lede">You go room to room with a small speaker. Each visit follows the same three steps, so you always know how to begin.</p>
+        <h2 data-reveal><Headline {...shift.heading} /></h2>
+        <p class="lede">{shift.intro}</p>
       </div>
       <div>
-        <StepList steps={VISIT_STEPS} />
-        <p class="shift__after" data-reveal>Then you watch what a song can do. Patients relax. A foot taps under the blanket. Some sing, some dance, some cry at a song they have not heard in fifteen years. One patient was taken straight back to a Boy Scout trip in the ’80s.</p>
+        <StepList steps={home.visit.steps} />
+        {shift.after && <p class="shift__after" data-reveal>{shift.after}</p>}
       </div>
     </div>
   </section>
@@ -41,11 +40,11 @@ const whoFor = [
   <section class="section on-ink">
     <div class="wrap split">
       <div class="stack sticky">
-        <h2 data-reveal>Training that <span class="lit">has your back</span></h2>
-        <p class="lede">A structured, step-by-step process so you feel confident before your first knock.</p>
+        <h2 data-reveal><Headline {...training.heading} /></h2>
+        <p class="lede">{training.intro}</p>
       </div>
       <ul class="ticks">
-        {TRAINING_TOPICS.map((topic, i) => (
+        {training.topics.map((topic, i) => (
           <li data-reveal style={`--i:${i}`}>
             <Icon name="check" />
             <div><strong>{topic.title}</strong><p>{topic.body}</p></div>
@@ -56,33 +55,48 @@ const whoFor = [
   </section>
 
   <section class="section on-ivory">
-    <div class="wrap split split--even split--center">
+    <div class:list={['wrap', 'split', 'split--even', 'split--center', { 'who--solo': !lead }]}>
       <div>
-        <h2 data-reveal>Who it <span class="lit">is for</span></h2>
+        <h2 data-reveal><Headline {...who.heading} /></h2>
         <ul class="whofor">
-          {whoFor.map((item, i) => (
+          {who.items.map((item, i) => (
             <li data-reveal style={`--i:${i}`}><h3>{item.title}</h3><p>{item.body}</p></li>
           ))}
         </ul>
       </div>
-      <figure class="stack" data-reveal>
-        <blockquote class="stack">
-          <p class="lede">Connecting with patients is what drives this volunteer’s interest in medicine, and their goal of becoming a physician who pairs compassion with clinical skill,</p>
-          <p class="pull">“{STUDENT.quote}”</p>
-        </blockquote>
-        <figcaption>{STUDENT.who}</figcaption>
-      </figure>
+      {lead && (
+        <figure class="stack" data-reveal>
+          {lead.photo && (
+            <Image class="who__photo" src={photo(lead.photo)} alt={lead.photo_alt ?? ''} widths={[160, 320]} sizes="10rem" quality={70} />
+          )}
+          <blockquote class="stack">
+            {lead.story && <p class="lede">{lead.story}</p>}
+            <p class="pull">“{lead.quote}”</p>
+          </blockquote>
+          <figcaption>{storyByline(lead)}</figcaption>
+        </figure>
+      )}
     </div>
+    {more.length > 0 && (
+      <div class="wrap more-stories">
+        <h2 data-reveal><Headline {...storiesCopy.heading} /></h2>
+        <ul class="more-stories__grid">
+          {more.map((story, i) => (
+            <li data-reveal style={`--i:${i % 3}`}><StoryCard story={story} /></li>
+          ))}
+        </ul>
+      </div>
+    )}
   </section>
 
   <section class="section on-red">
     <div class="wrap split split--even">
-      <h2 data-reveal>Where you <span class="lit">can serve</span></h2>
+      <h2 data-reveal><Headline {...where.heading} /></h2>
       <div class="stack" data-reveal style="--i:1">
-        <p class="lede">Healing Beats has run at UnityPoint Health – Meriter in Madison, Wisconsin, and at Henry Ford West Bloomfield Hospital in Michigan. Tell us where you are and we will point you to the nearest program.</p>
-        <p class="confirm">Current locations to confirm.</p>
-        <p>Every program starts with a hospital asking for it. If yours does not have Healing Beats yet, point its volunteer services team our way.</p>
-        <p><a class="link" href={url(ROUTES.hospitals)}><span>How hospitals bring Healing Beats in</span><Icon name="arrow" /></a></p>
+        <p class="lede">{where.intro}</p>
+        {where.note && <p class="confirm">{where.note}</p>}
+        {where.body && <p>{where.body}</p>}
+        <p><a class="link" href={url(ROUTES.hospitals)}><span>{where.link_label}</span><Icon name="arrow" /></a></p>
       </div>
     </div>
   </section>
@@ -90,14 +104,14 @@ const whoFor = [
   <section class="section on-yellow" id="interest">
     <div class="wrap split">
       <div class="stack sticky">
-        <h2>Volunteer</h2>
-        <p class="lede">Leave your details and we will be in touch about training and the nearest program.</p>
+        <h2>{signup.heading}</h2>
+        <p class="lede">{signup.intro}</p>
       </div>
       <InquiryForm
         subject="Volunteer interest"
-        submitLabel="Sign me up"
-        successTitle="You are on the list."
-        successBody="We will email you about training and the nearest program."
+        submitLabel={signup.button}
+        successTitle={signup.success_title}
+        successBody={signup.success_body}
       >
         <FormField name="name" label="Your name" autocomplete="name" required />
         <FormField name="email" label="Email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required />
@@ -126,5 +140,26 @@ const whoFor = [
   }
   .whofor p {
     margin-top: var(--s-1);
+  }
+  .who--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(.who__photo) {
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--red);
+  }
+  .more-stories {
+    margin-top: var(--s-8);
+    padding-top: var(--s-6);
+    border-top: 3px solid var(--ink);
+  }
+  .more-stories__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--s-7) var(--s-6);
+    margin-top: var(--s-6);
   }
 </style>

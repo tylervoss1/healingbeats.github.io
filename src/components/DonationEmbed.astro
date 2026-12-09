@@ -1,22 +1,29 @@
 ---
 /**
- * The donation slot. Set DONATION_EMBED in src/config.ts to switch it on.
- * With a URL it shows the provider's form; without one it shows how to give today.
+ * The donation slot. Add the donation link in Site settings (src/content/site.yml)
+ * to switch it on. With a link it shows the provider's form; without one it
+ * shows how to give today, using the copy passed in from the Donate page.
  */
 import Icon from './Icon.astro';
-import { DONATION_EMBED, SITE } from '../config';
-const live = DONATION_EMBED.url !== '';
+import { getSingle } from '../lib/content';
+interface Props {
+  soon: { heading: string; body: string; button: string };
+}
+const { soon } = Astro.props;
+const site = await getSingle('site');
+const donationUrl = site.donation.url ?? '';
+const live = donationUrl !== '';
 ---
 {live ? (
   <div class="give-embed">
-    <iframe src={DONATION_EMBED.url} title={`Donate to ${SITE.name}`} loading="lazy" allow="payment"></iframe>
-    <p><a class="link" href={DONATION_EMBED.url}><span>Open the donation form in a new page</span><Icon name="arrow" /></a></p>
+    <iframe src={donationUrl} title={`Donate to ${site.name}`} loading="lazy" allow="payment"></iframe>
+    <p><a class="link" href={donationUrl}><span>Open the donation form in a new page</span><Icon name="arrow" /></a></p>
   </div>
 ) : (
   <div class="give-soon">
-    <h3>Online giving opens soon</h3>
-    <p>Until then, email Jake and he will help you make your gift.</p>
-    <p><a class="key key--ink" href={`mailto:${SITE.email}?subject=${encodeURIComponent('I would like to donate')}`}><Icon name="mail" /> Email to donate</a></p>
+    <h3>{soon.heading}</h3>
+    <p>{soon.body}</p>
+    <p><a class="key key--ink" href={`mailto:${site.email}?subject=${encodeURIComponent('I would like to donate')}`}><Icon name="mail" /> {soon.button}</a></p>
   </div>
 )}
 

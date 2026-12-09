@@ -1,14 +1,15 @@
 ---
 import Logo from './Logo.astro';
-import { SITE } from '../config';
+import { getSingle } from '../lib/content';
 import { url, ROUTES, NAV } from '../lib/url';
 const year = new Date().getFullYear();
+const site = await getSingle('site');
 ---
 <footer class="site-footer on-ink">
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
       <Logo hole="var(--ink)" />
-      <p class="site-footer__mission">{SITE.mission}</p>
+      <p class="site-footer__mission">{site.mission}</p>
     </div>
 
     <nav id="footer-nav" aria-label="Footer">
@@ -21,14 +22,14 @@ const year = new Date().getFullYear();
 
     <div class="site-footer__contact">
       <p class="site-footer__label">Contact</p>
-      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      <p>{SITE.founder}, founder</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>{site.founder}, founder</p>
     </div>
   </div>
 
   <div class="wrap site-footer__legal">
-    <p>{SITE.name} is a registered 501(c)(3) nonprofit. EIN {SITE.ein}. Donations are tax-deductible.</p>
-    <p>&copy; {year} {SITE.name}</p>
+    <p>{site.name} is a registered 501(c)(3) nonprofit. EIN {site.ein}. Donations are tax-deductible.</p>
+    <p>&copy; {year} {site.name}</p>
   </div>
 </footer>
 
