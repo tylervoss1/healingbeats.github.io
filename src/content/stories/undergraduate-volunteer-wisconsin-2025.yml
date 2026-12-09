@@ -10,5 +10,5 @@ story: >-
 photo: ""
 photo_alt: ""
 show_on_home: true
-visible: false
+visible: true
 order: 1
