@@ -306,6 +306,12 @@ A requested song is shown as a round record label: a yellow disc inside a thin r
 ### Quotes
 Every quotation is set large: `.quote`, width 66, weight 800, 2.25rem rising to 4.5rem, line-height 1, in the surface's lit colour, with the attribution in bold body type beneath (`.quote-by`). A quote is the loudest thing in its section after the heading.
 
+### Story Card
+One volunteer story in the "More from our volunteers" grid on the Volunteer page, which appears only when two or more stories are switched on. A 6rem round photo with a 4px red ring, or, with no photo, a red disc carrying the ivory Healing Beats mark; then the quote in red condensed type (smaller than the page's main `.quote`, since several sit side by side), an optional short story and a bold byline. The grid fills columns of at least 19rem.
+
+### Partner List
+Partner hospitals sit at the foot of the maroon results section on For Hospitals, under a 3px ivory rule, only when at least one is switched on. Each item reads name (title type), then city, then an optional logo fitted inside a 5rem ivory box, so names line up across a row.
+
 ### Step List
 Numbered steps: a cap, a title, a short paragraph (max 30rem). Stacked by default. The across variant lays steps in equal columns from 900px, each under a 3px rule.
 
@@ -356,3 +362,7 @@ Easing is one curve, `cubic-bezier(0.16, 1, 0.3, 1)`. Content rises 1.25rem and 
 - **Don't** put a lip or shadow on anything that cannot be pressed, apart from the deck and the scrolled header.
 - **Don't** hijack scroll, autoplay sound, or load the video before the visitor presses play.
 - **Don't** show a photo in full colour. Photographs are printed in red ink with the dot screen.
+
+## Editable content
+
+Copy and photos come from `src/content/` and are edited in Pages CMS (`.pages.yml`). Layout, colour, type, section order and motion stay in code. When text could break a layout, the design adapts: hero lines keep to one line on wide screens only while both are 20 characters or less, buttons wrap inside their container, quotes break long words, and the record label's song title steps down in size above 10 and 15 characters. Sections fed by lists (the volunteer quote, the story grid, partner hospitals, the hospital questions) disappear cleanly when their list is empty.
