@@ -1,0 +1,80 @@
+# Home page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+seo:
+  title: Healing Beats Volunteers | Music and companionship at the hospital bedside
+  description: Healing Beats volunteers visit hospital patients, play the one song they ask for, and stay to hear the story it brings back. Bring the program to your hospital or volunteer.
+hero:
+  line_one: Play their song.
+  line_two: Stay for the story.
+  intro: Healing Beats volunteers visit hospital patients, play the one song they ask for, and sit down to hear what it brings back.
+  hospital_button: Bring Healing Beats to your hospital
+  volunteer_button: Volunteer at the bedside
+  photo: /src/assets/uploads/hero-knock.jpg
+  photo_alt: A volunteer knocks on the door of a patient’s hospital room.
+  photo_credit: 'Photo: UnityPoint Health'
+film:
+  heading:
+    text: See a visit
+    highlight: in 76 seconds.
+  intro: Founder Jake Nitzkin, RN, on what happens when a patient hears a song they have not heard in fifteen years.
+visit:
+  heading: How a visit works
+  steps:
+  - title: Knock and ask
+    body: “Hi, my name is Jake, I’m a volunteer. Is it all right if I come in?” Every visit starts with the patient’s say-so.
+  - title: The patient picks the song
+    body: Any song, from any year. The volunteer plays it from a phone or tablet through a small Bluetooth speaker.
+  - title: Listen to the story
+    body: Then the volunteer sits down. A song brings back a time, a place and the people in it. For some patients, this is the only easy conversation of the day.
+proof:
+  stats:
+  - value: '5'
+    label: hospitals partnered
+  - value: '50'
+    label: volunteers trained
+  - value: 2,000+
+    label: hours with patients
+  story:
+    song: Stardust
+    artist: Nat King Cole
+    year: 2019
+    setting: Medical-surgical unit, Michigan
+    intro: On a medical-surgical unit in Michigan, a patient asked for “Stardust.” It had been about fifteen years since they had heard it. They sang along.
+    quote: Thank you for spending time with me today.
+problems:
+  heading:
+    text: Three problems.
+    highlight: One program.
+  items:
+  - who: Patients
+    problem: Hospital stays are isolating. Loneliness, anxiety and pain can leave a person feeling reduced to a diagnosis.
+    answer: A song they chose, and someone who stays to hear why.
+  - who: Volunteers
+    problem: Many volunteers walk into a patient’s room not knowing what to say or do.
+    answer: The music starts the conversation, and training builds confidence at the bedside.
+  - who: Nurses
+    problem: Nurses are stretched thin, and emotional and social needs take time they rarely have.
+    answer: Volunteers meet those needs and offer distraction during routine procedures.
+hospitals:
+  heading:
+    text: Your program.
+    highlight: Your name on it.
+  intro: 'You tell us you want the program. Healing Beats trains every volunteer and helps you launch. It runs under your hospital’s name: low cost, high impact, and low burden on staff.'
+  included:
+  - Training for every volunteer, run by Healing Beats and built on 6+ years of experience
+  - Step-by-step guidance for recruitment, training and launch
+  - Materials branded with your hospital’s name and style
+  - Ongoing consultation after launch
+  button: Partner with us
+  quote: This is a program offered by the hospital to help make your stay more comfortable.
+  quote_caption: What every volunteer tells every patient
+volunteers:
+  heading:
+    text: You bring the speaker.
+    highlight: They pick the song.
+  intro: Healing Beats trains you step by step before your first visit, so you always know how to start. Students, pre-health or not, and community members are welcome.
+  button: Volunteer
+closing:
+  heading: Keep the music playing.
+  body: Your gift funds volunteer training and brings Healing Beats to new communities. We are a registered 501(c)(3) nonprofit, and donations are tax-deductible.
+  button: Donate

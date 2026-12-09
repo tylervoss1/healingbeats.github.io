@@ -1,0 +1,6 @@
+# Question on the For Hospitals page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+question: Which units is it for?
+answer: The program has run on medical-surgical units, where stays can be long and quiet. Together we choose the units where it fits best in your hospital.
+order: 4
+visible: true

@@ -1,0 +1,6 @@
+# Question on the For Hospitals page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+question: How are volunteers supervised?
+answer: Volunteers work inside your existing volunteer services structure and report to your volunteer coordinator. Healing Beats provides their training and ongoing consultation.
+order: 5
+visible: true

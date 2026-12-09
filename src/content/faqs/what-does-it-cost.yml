@@ -1,0 +1,6 @@
+# Question on the For Hospitals page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+question: What does it cost?
+answer: Healing Beats is built to be low cost. The equipment is a phone or tablet and a small Bluetooth speaker. Pricing depends on the size of your program, so tell us about your hospital and we will talk it through.
+order: 1
+visible: true

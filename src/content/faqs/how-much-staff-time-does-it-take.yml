@@ -1,0 +1,6 @@
+# Question on the For Hospitals page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+question: How much staff time does it take?
+answer: Very little, by design. We supply the training, the materials and the launch plan. Your team’s time goes to recruiting and scheduling volunteers, as it does today.
+order: 2
+visible: true

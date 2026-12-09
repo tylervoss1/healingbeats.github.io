@@ -1,0 +1,60 @@
+# Volunteer page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+seo:
+  title: Volunteer
+  description: 'Volunteer at the hospital bedside with Healing Beats: knock, ask what the patient would like to hear, play it, and stay for the story. See what a shift is like and sign up.'
+hero:
+  heading:
+    text: Volunteer
+    highlight: at the bedside.
+  intro: You knock, ask what they would like to hear, press play, and stay for the story. We train you for every part of it.
+  button: Volunteer
+shift:
+  heading:
+    text: What a shift
+    highlight: is like
+  intro: You go room to room with a small speaker. Each visit follows the same three steps, so you always know how to begin.
+  after: Then you watch what a song can do. Patients relax. A foot taps under the blanket. Some sing, some dance, some cry at a song they have not heard in fifteen years. One patient was taken straight back to a Boy Scout trip in the ’80s.
+training:
+  heading:
+    text: Training that
+    highlight: has your back
+  intro: A structured, step-by-step process so you feel confident before your first knock.
+  topics:
+  - title: Patient autonomy
+    body: 'The patient decides: whether you come in, what plays, and when the visit ends.'
+  - title: Emotional sensitivity
+    body: Songs bring up joy and grief alike. You learn to stay with both.
+  - title: Infection control
+    body: Hand hygiene, equipment cleaning and the precautions your unit expects.
+  - title: Finding each patient’s needs
+    body: Some people want to sing. Some want to talk. Some want quiet company.
+who:
+  heading:
+    text: Who it
+    highlight: is for
+  items:
+  - title: College and pre-health students
+    body: Real time with patients, before the white coat.
+  - title: Community members
+    body: Anyone with a free afternoon and a good ear.
+  - title: No musical skill needed
+    body: The patient’s song plays from a phone or tablet. You bring the company.
+stories:
+  heading:
+    text: More from
+    highlight: our volunteers
+where:
+  heading:
+    text: Where you
+    highlight: can serve
+  intro: Healing Beats has run at UnityPoint Health – Meriter in Madison, Wisconsin, and at Henry Ford West Bloomfield Hospital in Michigan. Tell us where you are and we will point you to the nearest program.
+  note: Current locations to confirm.
+  body: Every program starts with a hospital asking for it. If yours does not have Healing Beats yet, point its volunteer services team our way.
+  link_label: How hospitals bring Healing Beats in
+signup:
+  heading: Volunteer
+  intro: Leave your details and we will be in touch about training and the nearest program.
+  button: Sign me up
+  success_title: You are on the list.
+  success_body: We will email you about training and the nearest program.

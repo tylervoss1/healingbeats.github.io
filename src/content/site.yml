@@ -1,0 +1,19 @@
+# Site settings: shared across every page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+name: Healing Beats Volunteers
+short_name: Healing Beats
+mission: Creating humanizing healthcare experiences through music and companionship.
+email: jake.nitzkin@healingbeatsvolunteers.org
+ein: 84-3530929
+founder: Jake Nitzkin, RN
+form_endpoint: ''
+donation:
+  provider: ''
+  url: ''
+film:
+  youtube_id: eiKWuePIR6Q
+  thumbnail: /src/assets/uploads/film-still.jpg
+  thumbnail_alt: 'Still from the film: a Healing Beats volunteer knocks on a patient’s door.'
+  play_label: Play the film
+  length_note: 76 seconds, with sound
+  credit: A film by UnityPoint Health

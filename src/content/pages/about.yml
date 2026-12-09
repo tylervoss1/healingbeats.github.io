@@ -1,0 +1,37 @@
+# About page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+seo:
+  title: About
+  description: Healing Beats Volunteers creates humanizing healthcare experiences through music and companionship. Meet founder Jake Nitzkin, RN, and see how a visit works.
+hero:
+  heading:
+    text: A song, a chair,
+    highlight: and time to listen.
+  intro: Creating humanizing healthcare experiences through music and companionship.
+story:
+  heading:
+    text: How it
+    highlight: started
+  intro: 'Jake Nitzkin is a registered nurse. He saw what every nurse sees: patients who are lonely, anxious and in pain, and a floor too busy to sit with them.'
+  paragraphs:
+  - He also saw volunteers who wanted to help but did not know what to do once they were in the room. Music turned out to answer both. Ask a patient for a song, and you have a reason to knock and something to talk about.
+  - Healing Beats began as a pilot at UnityPoint Health in Madison, Wisconsin, in 2019, and resumed after COVID in 2021. Jake has coordinated the program at UnityPoint Health – Meriter, and in January 2023 Henry Ford West Bloomfield Hospital in Michigan launched it too.
+  - The beauty of it, Jake says, is helping patients relive the way a song takes them back to a certain time and place. They relax. They tap a foot under the blanket. They share stories that are “really intimate.”
+  note: Founder story drafted from Jake’s public talks. To confirm.
+visit:
+  heading:
+    text: How a visit
+    highlight: works
+problems:
+  heading:
+    text: Three problems.
+    highlight: One program.
+hospitals:
+  heading:
+    text: Built for hospitals
+    highlight: to make their own
+  intro: 'Healing Beats is offered to hospitals as a turnkey, white-label program: training, launch guidance, branded materials and ongoing consultation. Patients experience it as something their hospital does for them.'
+closing:
+  heading: Bring it to your hospital.
+  body: See what is included, how launch works, and how to start a conversation.
+  button: Partner with us

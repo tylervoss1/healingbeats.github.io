@@ -1,0 +1,6 @@
+# Question on the For Hospitals page.
+# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
+question: How do you handle infection control?
+answer: Infection control is part of every volunteer’s training. Volunteers follow your hospital’s hand-hygiene and isolation policies, and equipment is cleaned between rooms.
+order: 3
+visible: true
