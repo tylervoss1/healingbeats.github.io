@@ -96,13 +96,13 @@ const partners = await getPartners();
           <ul class="partners__list">
             {partners.map((p) => (
               <li>
+                <span class="partners__name">{p.name}</span>
+                <span class="partners__city">{p.city}</span>
                 {p.logo && (
                   <span class="partners__logo">
                     <Image src={photo(p.logo)} alt={p.logo_alt ?? `${p.name} logo`} widths={[160, 320]} sizes="10rem" quality={75} />
                   </span>
                 )}
-                <span class="partners__name">{p.name}</span>
-                <span class="partners__city">{p.city}</span>
               </li>
             ))}
           </ul>
@@ -197,17 +197,20 @@ const partners = await getPartners();
     align-content: start;
   }
   .partners__logo {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 5rem;
-    margin-bottom: var(--s-2);
+    overflow: hidden;
+    margin-top: var(--s-3);
     padding: var(--s-3);
     border-radius: var(--radius);
     background: var(--ivory);
   }
   .partners__logo :global(img) {
-    max-height: 100%;
+    height: 100%;
     width: auto;
+    max-width: 100%;
     object-fit: contain;
   }
   .partners__name {
