@@ -9,21 +9,24 @@ import Icon from '../components/Icon.astro';
 import StepList from '../components/StepList.astro';
 import ProblemRows from '../components/ProblemRows.astro';
 import CtaBand from '../components/CtaBand.astro';
-import heroPhoto from '../assets/uploads/hero-knock.jpg';
+import Headline from '../components/Headline.astro';
 import { HERO_VIDEO } from '../config';
 import { url, ROUTES } from '../lib/url';
-import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPITAL_LINE } from '../data/facts';
+import { getSingle, getStories, photo, storyByline } from '../lib/content';
+
+const page = await getSingle('home');
+const { hero, film, visit, proof, problems, hospitals, volunteers, closing } = page;
+const heroPhoto = photo(hero.photo);
+const story = proof.story;
+const homeStory = (await getStories()).find((s) => s.show_on_home);
 ---
-<Base
-  title="Healing Beats Volunteers | Music and companionship at the hospital bedside"
-  description="Healing Beats volunteers visit hospital patients, play the one song they ask for, and stay to hear the story it brings back. Bring the program to your hospital or volunteer."
->
+<Base title={page.seo.title} description={page.seo.description}>
   <!-- 1. Opening -->
   <section class="hero on-red">
     <div class="hero__photo">
       <Image
         src={heroPhoto}
-        alt="A volunteer knocks on the door of a patient’s hospital room."
+        alt={hero.photo_alt}
         widths={[480, 800, 1200, 1600]}
         sizes="(min-width: 56.25em) 50vw, 100vw"
         loading="eager"
@@ -34,24 +37,24 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
     </div>
     <div class="hero__body wrap">
       <h1 class="hero__title">
-        <span>Play their song.</span>
-        <span class="lit">Stay for the story.</span>
+        <span>{hero.line_one}</span>
+        <span class="lit">{hero.line_two}</span>
       </h1>
-      <p class="lede hero__lede">Healing Beats volunteers visit hospital patients, play the one song they ask for, and sit down to hear what it brings back.</p>
+      <p class="lede hero__lede">{hero.intro}</p>
       <div class="hero__choices">
-        <SelectButton href={url(ROUTES.hospitals)} label="Bring Healing Beats to your hospital" />
-        <SelectButton href={url(ROUTES.volunteer)} label="Volunteer at the bedside" />
+        <SelectButton href={url(ROUTES.hospitals)} label={hero.hospital_button} />
+        <SelectButton href={url(ROUTES.volunteer)} label={hero.volunteer_button} />
       </div>
     </div>
-    <p class="hero__credit">Photo: UnityPoint Health</p>
+    {hero.photo_credit && <p class="hero__credit">{hero.photo_credit}</p>}
   </section>
 
   <!-- 2. The film -->
   <section class="section on-ink film-sec">
     <div class="wrap film-sec__grid">
       <div class="stack film-sec__copy" data-reveal>
-        <h2>See a visit <span class="lit">in 76 seconds.</span></h2>
-        <p class="lede">Founder Jake Nitzkin, RN, on what happens when a patient hears a song they have not heard in fifteen years.</p>
+        <h2><Headline {...film.heading} /></h2>
+        <p class="lede">{film.intro}</p>
       </div>
       <div class="film-sec__film" data-reveal="right">
         <Film />
@@ -63,8 +66,8 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
   <section class="section on-ivory visit" id="how-it-works">
     <div class="wrap visit__grid">
       <div>
-        <h2 data-reveal>How a visit works</h2>
-        <div class="visit__steps"><StepList steps={VISIT_STEPS} /></div>
+        <h2 data-reveal>{visit.heading}</h2>
+        <div class="visit__steps"><StepList steps={visit.steps} /></div>
       </div>
       <div class="visit__deck" data-reveal="right" style="--i:1">
         <Deck label="Their song" sublabel="Side A" />
@@ -76,7 +79,7 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
   <section class="section on-red proof" id="stardust">
     <div class="wrap">
       <h2 class="figures proof__figures" data-reveal>
-        {IMPACT.map((item) => (
+        {proof.stats.map((item) => (
           <span><b>{item.value}</b> {item.label}</span>
         ))}
       </h2>
@@ -84,16 +87,16 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
       <div class="proof__story">
         <div class="proof__label" data-reveal="left">
           <RecordLabel
-            song={STARDUST.song}
-            artist={STARDUST.artist}
-            note={`Requested ${STARDUST.year}`}
-            rim="Requested at the bedside • Medical-surgical unit • Michigan"
+            song={story.song}
+            artist={story.artist}
+            note={`Requested ${story.year}`}
+            rim={`Requested at the bedside • ${story.setting.split(/\s*,\s*/).join(' • ')}`}
           />
         </div>
         <figure class="proof__quote" data-reveal style="--i:1">
-          <p class="lede">On a medical-surgical unit in Michigan, a patient asked for “Stardust.” It had been about fifteen years since they had heard it. They sang along.</p>
-          <blockquote class="quote">“{STARDUST.quote}”</blockquote>
-          <figcaption class="quote-by">Patient, {STARDUST.where}, {STARDUST.year}</figcaption>
+          <p class="lede">{story.intro}</p>
+          <blockquote class="quote">“{story.quote}”</blockquote>
+          <figcaption class="quote-by">Patient, {story.setting}, {story.year}</figcaption>
         </figure>
       </div>
     </div>
@@ -102,8 +105,8 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
   <!-- 5. Who it helps -->
   <section class="section on-ivory helps">
     <div class="wrap">
-      <h2 data-reveal>Three problems. <span class="lit">One program.</span></h2>
-      <ProblemRows rows={THREE_PROBLEMS} />
+      <h2 data-reveal><Headline {...problems.heading} /></h2>
+      <ProblemRows rows={problems.items} />
     </div>
   </section>
 
@@ -111,12 +114,12 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
   <section class="section on-ink duo">
     <div class="wrap duo__grid">
       <div class="stack duo__words" data-reveal="left">
-        <h2>Your program. <span class="lit">Your name on it.</span></h2>
-        <p class="lede">You tell us you want the program. Healing Beats trains every volunteer and helps you launch. It runs under your hospital’s name: low cost, high impact, and low burden on staff.</p>
+        <h2><Headline {...hospitals.heading} /></h2>
+        <p class="lede">{hospitals.intro}</p>
         <ul class="ticks duo__list">
-          {INCLUDED.map((item) => <li><Icon name="check" /><span>{item}</span></li>)}
+          {hospitals.included.map((item) => <li><Icon name="check" /><span>{item}</span></li>)}
         </ul>
-        <p><a class="key" href={url(ROUTES.hospitals)}>Partner with us <Icon name="arrow" /></a></p>
+        <p><a class="key" href={url(ROUTES.hospitals)}>{hospitals.button} <Icon name="arrow" /></a></p>
       </div>
       <figure class="duo__voice" data-reveal="right" style="--i:1">
         <span class="strip-art duo__strip">
@@ -126,25 +129,30 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
             <span class="strip__line">to make your stay more comfortable</span>
           </span>
         </span>
-        <blockquote class="quote">“{HOSPITAL_LINE}”</blockquote>
-        <figcaption class="quote-by">What every volunteer tells every patient</figcaption>
+        <blockquote class="quote">“{hospitals.quote}”</blockquote>
+        <figcaption class="quote-by">{hospitals.quote_caption}</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 7. For volunteers: quote left, words right -->
-  <section class="section on-ivory duo duo--flip">
+  <section class:list={['section', 'on-ivory', 'duo', 'duo--flip', { 'duo--solo': !homeStory }]}>
     <div class="wrap duo__grid">
       <div class="stack duo__words" data-reveal="right">
-        <h2>You bring the speaker. <span class="lit">They pick the song.</span></h2>
-        <p class="lede">Healing Beats trains you step by step before your first visit, so you always know how to start. Students, pre-health or not, and community members are welcome.</p>
-        <p><a class="key key--ink" href={url(ROUTES.volunteer)}>Volunteer <Icon name="arrow" /></a></p>
+        <h2><Headline {...volunteers.heading} /></h2>
+        <p class="lede">{volunteers.intro}</p>
+        <p><a class="key key--ink" href={url(ROUTES.volunteer)}>{volunteers.button} <Icon name="arrow" /></a></p>
       </div>
-      <figure class="duo__voice" data-reveal="left" style="--i:1">
-        <p class="lede">Connecting with patients is what drives this volunteer’s interest in medicine, and their goal of becoming a physician who pairs compassion with clinical skill,</p>
-        <blockquote class="quote">“{STUDENT.quote}”</blockquote>
-        <figcaption class="quote-by">{STUDENT.who}</figcaption>
-      </figure>
+      {homeStory && (
+        <figure class="duo__voice" data-reveal="left" style="--i:1">
+          {homeStory.photo && (
+            <Image class="duo__photo" src={photo(homeStory.photo)} alt={homeStory.photo_alt ?? ''} widths={[160, 320]} sizes="10rem" quality={70} />
+          )}
+          {homeStory.story && <p class="lede">{homeStory.story}</p>}
+          <blockquote class="quote">“{homeStory.quote}”</blockquote>
+          <figcaption class="quote-by">{storyByline(homeStory)}</figcaption>
+        </figure>
+      )}
     </div>
   </section>
 
@@ -152,10 +160,10 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
   <CtaBand
     tone="yellow"
     center
-    title="Keep the music playing."
-    body="Your gift funds volunteer training and brings Healing Beats to new communities. We are a registered 501(c)(3) nonprofit, and donations are tax-deductible."
+    title={closing.heading}
+    body={closing.body}
     href={url(ROUTES.donate)}
-    label="Donate"
+    label={closing.button}
   />
 </Base>
 
@@ -378,6 +386,20 @@ import { IMPACT, STARDUST, STUDENT, VISIT_STEPS, INCLUDED, THREE_PROBLEMS, HOSPI
   }
   .duo__strip .strip__band {
     font-size: 2rem;
+  }
+  .duo--solo .duo__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duo--solo .duo__words {
+    max-width: 44rem;
+  }
+  .duo__voice :global(.duo__photo) {
+    width: 7rem;
+    height: 7rem;
+    margin-bottom: var(--s-5);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--yellow);
   }
   .duo__voice .lede + .quote {
     margin-top: var(--s-4);

@@ -1,0 +1,12 @@
+---
+/**
+ * A two-colour headline: the plain words, then the highlighted words.
+ * Both parts come from the content files; the colour comes from the section.
+ */
+interface Props {
+  text: string;
+  highlight?: string;
+}
+const { text, highlight } = Astro.props;
+---
+{text}{highlight && <> <span class="lit">{highlight}</span></>}
