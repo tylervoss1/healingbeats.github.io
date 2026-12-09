@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compare homepage drafts | Healing Beats</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c5281c'/%3E%3Cg transform='translate(3.2 3.2) scale(.8)'%3E%3Cpath fill='%23fff6e0' d='M16 3A13 13 0 1 1 8.4 26.5L4 29l1.2-5.8A13 13 0 0 1 16 3z'/%3E%3Ccircle cx='16' cy='16' r='4.4' fill='%23c5281c'/%3E%3Ccircle cx='16' cy='16' r='1.3' fill='%23fff6e0'/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ink:#1c1c1e;--muted:#4a4a4f;--line:#c9c9cd;--link:#0b57d0;--gutter:clamp(1rem,.4rem + 2.6vw,2.5rem)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#ececee;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1rem;line-height:1.5}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between;padding:1.5rem var(--gutter) 1rem}
+.top h1{font-weight:800;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);line-height:1.1;letter-spacing:-.01em}
+.top p{margin-top:.4rem;max-width:46rem}
+.back{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;color:var(--link)}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:99px;padding:3px;background:#fff}
+.toggle button{min-height:2.75rem;min-width:6.5rem;padding:0 1.1rem;border:0;border-radius:99px;background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.row{display:flex;gap:1.5rem;overflow-x:auto;padding:1rem var(--gutter) 2.5rem;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter)}
+.card{flex:none;width:var(--card-w);scroll-snap-align:start;display:grid;gap:.75rem;align-content:start}
+.card h2{font-weight:800;font-size:1.2rem;line-height:1.2;min-height:3.9rem}
+.card h2 span{display:block;font-size:.875rem;font-weight:500;color:var(--muted)}
+.frame{position:relative;width:var(--card-w);height:var(--frame-h);overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 30px -20px rgb(0 0 0/.45)}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;width:var(--vw);height:calc(var(--frame-h) / var(--scale));transform:scale(var(--scale))}
+.open{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;color:var(--link)}
+.notes{display:grid;gap:.4rem;font-size:.95rem}
+p{text-wrap:pretty}
+.source{font-size:.8125rem;color:var(--muted)}
+body{--card-w:400px;--vw:1280px;--scale:.3125;--frame-h:620px}
+body.is-mobile{--card-w:390px;--vw:390px;--scale:1;--frame-h:760px}
+@media (max-width:30em){body{--card-w:calc(100vw - 2*var(--gutter));--scale:calc((100vw - 2*var(--gutter)) / 1280px)}body.is-mobile{--card-w:calc(100vw - 2*var(--gutter));--scale:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../">← All drafts</a>
+    <h1>Homepage drafts: layout and colour</h1>
+    <p>Five drafts, each borrowing the page structure and the look (colours, type, button style) of one reference site, filled with Healing Beats content. Logos, wording and photos are not copied. Links go nowhere and anything missing is marked TODO(Jake). The live site is unchanged.</p>
+  </div>
+  <div class="toggle" role="group" aria-label="Preview size">
+    <button type="button" data-size="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-size="mobile" aria-pressed="false">Mobile</button>
+  </div>
+</header>
+
+<main class="row">
+  <article class="card">
+    <h2>1. Musicians On Call style<span>Big-number hero, quote cards, donate band with form</span></h2>
+    <div class="frame"><iframe src="../musicians-on-call-style/" title="Draft: Musicians On Call style" loading="lazy"></iframe></div>
+    <a class="open" href="../musicians-on-call-style/" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Look:</b> Deep green on cream, a purple band, yellow Donate, pink and berry accents. Heavy uppercase Figtree with tall Anton display type, as a stand-in for their licensed fonts.</p>
+      <p><b>Works well:</b> leads with proof (2,000+ hours) and a real photo, then gives hospitals a full section of their own. The donate band with a form on the page makes giving one step. The bold green and yellow feel confident and grown-up.</p>
+      <p><b>Weakness:</b> a utility bar plus a busy nav is built for a large national charity; for a small program it adds clutter before the two paths. The loud display type can overpower the stories.</p>
+      <p class="source"><b>Contrast:</b> Berry #e6466c darkened to #e1224f so text on it passes 4.5:1.</p>
+    </div>
+  </article>
+  <article class="card">
+    <h2>2. Project Sunshine style<span>Mission over video, “choose your path” cards, oversized numbers</span></h2>
+    <div class="frame"><iframe src="../project-sunshine-style/" title="Draft: Project Sunshine style" loading="lazy"></iframe></div>
+    <a class="open" href="../project-sunshine-style/" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Look:</b> Clean white and light grey, hot magenta buttons, sunshine-yellow highlights, Lato throughout (their own font). Small 4px corners, sentence case.</p>
+      <p><b>Works well:</b> the clearest audience split of the five. Hospitals and volunteers get equal cards right after the mission, and the bright magenta and yellow feel upbeat and approachable for students.</p>
+      <p><b>Weakness:</b> the opening is a long sentence and a video, with no photo above the fold. Magenta and yellow are cheerful but generic; nothing about them says music.</p>
+      <p class="source"><b>Contrast:</b> Colours used as measured; magenta passes 4.5:1 with white.</p>
+    </div>
+  </article>
+  <article class="card">
+    <h2>3. Music & Memory style<span>“Get Certified”-style hero, repeated call-to-action band</span></h2>
+    <div class="frame"><iframe src="../music-and-memory-style/" title="Draft: Music & Memory style" loading="lazy"></iframe></div>
+    <a class="open" href="../music-and-memory-style/" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Look:</b> Soft off-white and grey, square buttons in a blue, purple and orange trio, a slate call-to-action band, grey footer. Light, geometric Jost as a stand-in for Futura.</p>
+      <p><b>Works well:</b> frames Healing Beats as a program hospitals adopt, with a four-step model. The calm, light type reads as credible and clinical without feeling cold.</p>
+      <p><b>Weakness:</b> three button colours compete; it is not obvious which is the main action. The volunteer path feels secondary, and students are the bigger audience on phones.</p>
+      <p class="source"><b>Contrast:</b> Blue #5caee9 → #1a79be and orange #e68854 → #ad4c17 for white text; the footer uses dark text on grey instead of light.</p>
+    </div>
+  </article>
+  <article class="card">
+    <h2>4. AGS CoCare: HELP style<span>Text-led, clinical, evidence table and resource cards</span></h2>
+    <div class="frame"><iframe src="../cocare-help-style/" title="Draft: AGS CoCare: HELP style" loading="lazy"></iframe></div>
+    <a class="open" href="../cocare-help-style/" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Look:</b> Navy and pale blue on white, a burnt-orange Donate, navy table headers, small uppercase buttons. Lato.</p>
+      <p><b>Works well:</b> reads like a clinical program a nurse leader can take to a committee: a facts box, a problem-and-response table, a visit protocol and a case note. Navy signals “healthcare” instantly.</p>
+      <p><b>Weakness:</b> the dry, document-like look undersells the warmth that makes Healing Beats memorable, and it will feel thin until there are outcome measures and citations to fill it.</p>
+      <p class="source"><b>Contrast:</b> Orange #d35e13 → #be5511 for white text.</p>
+    </div>
+  </article>
+  <article class="card">
+    <h2>5. Hearts Need Art style<span>Warm, story-led, pill buttons and a wall of voices</span></h2>
+    <div class="frame"><iframe src="../hearts-need-art-style/" title="Draft: Hearts Need Art style" loading="lazy"></iframe></div>
+    <a class="open" href="../hearts-need-art-style/" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Look:</b> A bright teal page with near-black bands, yellow pill buttons, white cards with hard shadows. Open Sans.</p>
+      <p><b>Works well:</b> closest to Healing Beats in size and spirit. It is friendly for students, the film is front and centre, and the teal is the most distinctive colour of the five.</p>
+      <p><b>Weakness:</b> the playful teal and many small buttons do the least to convince a hospital administrator; the quote wall looks empty until there are more than two real quotes.</p>
+      <p class="source"><b>Contrast:</b> Colours used as measured; black text on teal passes easily.</p>
+    </div>
+  </article>
+</main>
+
+<script>
+  const buttons = document.querySelectorAll('.toggle button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mobile = button.dataset.size === 'mobile';
+      document.body.classList.toggle('is-mobile', mobile);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Draft: Project Sunshine style | Healing Beats</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e2066f'/%3E%3Cg transform='translate(3.2 3.2) scale(.8)'%3E%3Cpath fill='%23ffd100' d='M16 3A13 13 0 1 1 8.4 26.5L4 29l1.2-5.8A13 13 0 0 1 16 3z'/%3E%3Ccircle cx='16' cy='16' r='4.4' fill='%23e2066f'/%3E%3Ccircle cx='16' cy='16' r='1.3' fill='%23ffd100'/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{
+  --primary:#c5281c;--primary-deep:#a41f15;--primary-dark:#5e0f0c;--dark:#1a1210;--light:#fff6e0;--light-shade:#f0e2bc;
+  --accent:#ffc531;--accent-deep:#b8860b;--bg:#fffdf6;
+  --font-body:"Archivo","Helvetica Neue",Arial,sans-serif;--font-strip:"Courier Prime","Courier New",monospace;
+  --s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4.5rem;--s-9:6.5rem;
+  --gutter:clamp(1rem,.4rem + 2.6vw,2.5rem);--wrap:74rem;--measure:36rem;--radius:8px;--radius-lg:14px;
+  --ease:cubic-bezier(.16,1,.3,1)
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
+.display{font-stretch:62%;font-weight:var(--w-black);line-height:.92;text-transform:var(--upper);text-wrap:balance}
+.lede{font-size:1.2rem;line-height:1.45;max-width:var(--measure)}
+.small{font-size:.875rem}
+.todo{font-family:var(--font-strip);font-weight:700;font-size:.85rem;letter-spacing:.02em}
+p,li,figcaption{text-wrap:pretty}
+.skip{position:absolute;left:.75rem;top:.75rem;z-index:100;padding:.7rem 1rem;background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:var(--radius);transform:translateY(-200%)}
+.skip:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Buttons: one family, three weights */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.6rem 1.3rem .55rem;border:2px solid transparent;border-radius:var(--radius);font-stretch:75%;font-weight:var(--w-bold);font-size:1.0625rem;letter-spacing:.05em;text-transform:var(--upper);text-decoration:none;text-align:center;max-width:100%;transition:transform .2s var(--ease),background-color .2s}
+.btn:active{transform:translateY(2px)}
+.btn--accent{background:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 var(--accent-deep)}
+
+.btn--dark{background:var(--dark);color:var(--light);box-shadow:0 3px 0 #000}
+
+.btn--primary{background:var(--primary);color:var(--on-primary);box-shadow:0 3px 0 var(--primary-dark)}
+
+.btn--line{border-color:currentColor;background:transparent}
+.btn--light{background:var(--light);color:var(--dark);box-shadow:0 3px 0 var(--light-shade)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:20}
+.hdr__bar{display:flex;align-items:center;gap:.6rem;min-height:3.75rem}
+.brand{display:inline-flex;align-items:center;gap:.55rem;margin-right:auto;min-height:2.75rem;text-decoration:none;font-stretch:75%;font-weight:var(--w-bold);font-size:1.15rem;letter-spacing:.03em;text-transform:var(--upper);white-space:nowrap}
+
+.nav{display:none}
+.nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .7rem;font-stretch:78%;font-weight:700;letter-spacing:.04em;text-transform:var(--upper);text-decoration:none;font-size:1rem}
+.nav a:hover{text-decoration:underline}
+.hdr .btn{min-height:2.75rem;padding-inline:1rem}
+.menu{position:relative}
+.menu summary{list-style:none;display:grid;place-content:center;width:2.75rem;height:2.75rem;border:2px solid currentColor;border-radius:var(--radius);cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:1.4rem;height:1.4rem}
+.menu ul{position:absolute;right:0;top:3.2rem;min-width:14rem;padding:.5rem;border-radius:var(--radius);background:var(--dark);color:var(--light);box-shadow:0 18px 30px -12px rgb(0 0 0/.5)}
+.menu a{display:flex;align-items:center;min-height:2.75rem;padding:0 .75rem;text-decoration:none;font-weight:700}
+@media (min-width:60em){.nav{display:flex}.menu{display:none}}
+
+/* Stats: always one row */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
+.stats li{display:grid;gap:.15rem;align-content:start}
+.stats strong{display:block;font-stretch:62%;font-weight:var(--w-black);line-height:.95;font-size:var(--stat-size)}
+.stats span{font-size:clamp(.8125rem,.7rem + .4vw,1rem);line-height:1.25;font-weight:600}
+
+/* Video */
+.video{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius-lg);background:var(--dark)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credit{margin-top:.6rem;font-size:.875rem;font-weight:600}
+
+/* Steps */
+.steps{display:grid;gap:var(--s-5);counter-reset:step}
+.steps li{display:grid;grid-template-columns:2.75rem 1fr;gap:var(--s-4);align-items:start;counter-increment:step}
+.steps li::before{content:counter(step);display:grid;place-content:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-stretch:75%;font-weight:var(--w-black);font-size:1.15rem}
+.steps h3{font-stretch:72%;font-weight:var(--w-bold);font-size:1.35rem;line-height:1.1;padding-top:.45rem}
+.steps p{margin-top:.25rem}
+
+/* Placeholder for photos not yet supplied */
+.ph{display:grid;place-content:center;min-height:14rem;padding:var(--s-5);border:2px dashed currentColor;border-radius:var(--radius-lg);text-align:center;font-family:var(--font-strip);font-weight:700;font-size:.95rem;background:rgb(26 18 16/.04)}
+
+/* Footer */
+.ftr{padding-block:var(--s-7) var(--s-6);background:var(--dark);color:var(--light)}
+.ftr a{color:var(--light)}
+.ftr__grid{display:grid;gap:var(--s-6)}
+.ftr__links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-5)}
+.ftr__links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;text-decoration:none}
+.ftr__links a:hover{text-decoration:underline}
+.ftr__legal{margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px solid rgb(255 246 224/.3);font-size:.875rem}
+@media (min-width:56em){.ftr__grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+.ticks{display:grid;gap:.8rem}
+.ticks li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;align-items:start;font-weight:600}
+.ticks svg{margin-top:.15rem}
+
+.ps-hdr{background:var(--bg);box-shadow:0 1px 0 rgb(26 18 16/.12)}
+.ps-hdr .nav a{color:var(--dark)}
+.mission{padding-block:var(--s-8) var(--s-7);background:var(--bg)}
+.mission h1{font-stretch:68%;font-weight:var(--w-black);font-size:clamp(2.3rem,1.2rem + 5vw,4.4rem);line-height:1;text-transform:none;max-width:22ch;text-wrap:balance}
+.mission h1 em{font-style:normal;color:var(--primary)}
+.mission .video{margin-top:var(--s-6)}
+.mission .top-paths{display:grid;gap:var(--s-3);margin-top:var(--s-5);max-width:34rem}
+@media (min-width:40em){.mission .top-paths{grid-template-columns:1fr 1fr}}
+.choose{padding-block:var(--s-8);background:var(--light)}
+.choose h2,.why h2,.work h2,.partner h2{font-stretch:66%;font-weight:var(--w-black);font-size:clamp(2.2rem,1.5rem + 3.6vw,3.6rem);line-height:1;text-transform:var(--upper)}
+.choose>.wrap>p{margin-top:var(--s-3);max-width:var(--measure)}
+.paths{display:grid;gap:var(--s-5);margin-top:var(--s-6)}
+@media (min-width:56em){.paths{grid-template-columns:1fr 1fr .8fr}}
+.pcard{display:grid;gap:var(--s-4);align-content:start;padding:var(--s-6) var(--s-5);background:var(--bg);border-top:6px solid var(--primary)}
+.pcard--small{background:transparent;border:2px solid rgb(26 18 16/.2);border-top-width:6px;border-top-color:var(--dark)}
+.pcard svg.icon{width:3rem;height:3rem;color:var(--primary)}
+.pcard h3{font-stretch:70%;font-weight:var(--w-black);font-size:2rem;line-height:1;text-transform:var(--upper)}
+.pcard .btn{justify-self:start}
+.work{padding-block:var(--s-8);background:var(--dark);color:var(--light)}
+.work .stats{margin-top:var(--s-6)}
+.work .stats strong{color:var(--accent);font-size:clamp(2.3rem,1rem + 8vw,6rem)}
+.work .pitch{margin-top:var(--s-7);display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center;justify-content:space-between;padding-top:var(--s-5);border-top:1px solid rgb(255 246 224/.3)}
+.work .pitch p{font-stretch:72%;font-weight:var(--w-bold);font-size:1.6rem;line-height:1.1}
+.why{padding-block:var(--s-8)}
+.why__grid{display:grid;gap:var(--s-7);margin-top:var(--s-6)}
+@media (min-width:56em){.why__grid{grid-template-columns:1fr 1fr}}
+.probs{display:grid;gap:var(--s-5)}
+.probs li{padding-top:var(--s-3);border-top:3px solid var(--primary)}
+.probs b{display:block;font-stretch:70%;font-weight:var(--w-black);font-size:1.5rem;text-transform:var(--upper);color:var(--primary)}
+.why .steps{margin-top:var(--s-5)}
+.why h3{font-stretch:72%;font-weight:var(--w-bold);font-size:1.6rem}
+.quote{padding-block:var(--s-8);background:var(--primary);color:var(--on-primary)}
+.quote blockquote{font-stretch:66%;font-weight:var(--w-bold);font-size:clamp(2.2rem,1.3rem + 4vw,4rem);line-height:1;max-width:18ch}
+.quote p{margin-top:var(--s-4);max-width:var(--measure)}
+.quote figcaption{margin-top:var(--s-3);font-weight:700}
+.partner{padding-block:var(--s-8);background:var(--bg)}
+.partner__grid{display:grid;gap:var(--s-6);margin-top:var(--s-6)}
+@media (min-width:56em){.partner__grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.partner .ticks svg{color:var(--primary)}
+.vol{margin-top:var(--s-4);padding:var(--s-5);border-radius:var(--radius-lg);background:var(--light)}
+.vol h3{font-stretch:72%;font-weight:var(--w-bold);font-size:1.5rem}
+.vol p{margin-top:var(--s-2)}
+.chapter{background:var(--light)}
+.chapter .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding-block:var(--s-5)}
+.chapter a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-weight:var(--w-bold);color:var(--primary-deep)}
+
+h1,h2,h3,h4,.display,.stats strong,blockquote,.brand{font-family:var(--font-display)}
+.brand .logo{width:2rem;height:2rem;flex:none}
+.btn:hover{filter:brightness(1.08)}
+.stats strong{font-size:var(--stat-size)}
+.todo{font-family:var(--font-body);font-style:italic}
+h1,h2,h3{text-wrap:balance}
+@font-face{font-family:"Lato";font-style:normal;font-display:swap;font-weight:400;src:url("../assets/fonts/lato-latin-400.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-style:normal;font-display:swap;font-weight:700;src:url("../assets/fonts/lato-latin-700.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-style:normal;font-display:swap;font-weight:900;src:url("../assets/fonts/lato-latin-900.woff2") format("woff2")}
+
+:root{--primary:#e2066f;--primary-deep:#b8055a;--primary-dark:#231f20;--dark:#231f20;--light:#fff;--light-shade:#e6e6e6;
+  --accent:#ffd100;--accent-deep:#d9b100;--bg:#fff;--on-primary:#fff;--on-accent:#231f20;--grey:#f4f4f4;
+  --font-body:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;--font-display:var(--font-body);--font-strip:var(--font-body);
+  --upper:none;--w-black:700;--w-bold:700;--radius:4px;--radius-lg:6px;--stat-size:clamp(1.7rem,.9rem + 4vw,4rem);
+  --logo-bg:#e2066f;--logo-fg:#fff}
+body{color:#231f20;letter-spacing:.02em}
+.btn{font-weight:700;font-size:1rem;letter-spacing:.02em;box-shadow:none!important;text-transform:none}
+.brand{font-weight:900;letter-spacing:0}
+.nav a{font-weight:700;letter-spacing:.02em}
+.ps-hdr{background:#fff;box-shadow:0 2px 12px rgb(0 0 0/.08)}
+.mission{background:#fff}
+.mission h1{font-weight:700;letter-spacing:.01em;line-height:1.15;font-size:clamp(1.9rem,1.1rem + 3.4vw,3rem);max-width:28ch}
+.mission h1 em{color:var(--primary)}
+.choose{background:var(--grey)}
+.choose h2,.why h2,.work h2,.partner h2{font-weight:700;font-size:clamp(1.9rem,1.3rem + 2.4vw,2.6rem);line-height:1.15;letter-spacing:.01em}
+.pcard{background:#fff;border-top:6px solid var(--primary);border-radius:0;box-shadow:0 4px 18px rgb(0 0 0/.06)}
+.pcard--small{background:#fff;border:0;border-top:6px solid var(--accent)}
+.pcard h3{font-weight:400;font-size:1.75rem;line-height:1.2}
+.work{background:#fff;color:#231f20;border-top:1px solid #e6e6e6}
+.work .stats strong{color:var(--primary);font-weight:900;font-size:clamp(1.9rem,.9rem + 5vw,5.5rem)}
+.work .pitch{border-top-color:#e6e6e6}
+.work .pitch p{font-weight:700;font-size:1.4rem;line-height:1.3}
+.probs li{border-top-color:var(--accent)}
+.probs b{color:var(--primary);font-weight:900;font-size:1.3rem}
+.why{background:var(--grey)}
+.why h3{font-weight:700;font-size:1.5rem}
+.steps li::before{background:var(--accent);color:#231f20;font-weight:900}
+.steps h3,.steps h4{font-weight:700;font-size:1.15rem;line-height:1.3}
+.quote{background:var(--primary);color:#fff}
+.quote blockquote{font-weight:400;font-style:italic;font-size:clamp(1.9rem,1.2rem + 3vw,3.2rem);line-height:1.2;max-width:24ch}
+.partner{background:#fff}
+.vol{background:var(--grey)}
+.vol h3{font-weight:700}
+.chapter{background:var(--accent);color:#231f20}
+.chapter a{color:#231f20}
+.ftr{background:#fff;color:#231f20;border-top:6px solid var(--primary)}
+.ftr a{color:#231f20}
+.ftr__legal{border-top-color:#e6e6e6}
+.ph{background:var(--grey);border-color:#bbb;color:#555}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr ps-hdr">
+  <div class="wrap hdr__bar">
+    <a class="brand" href="#"><svg class="logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" style="fill:var(--logo-bg)"/><g transform="translate(3.2 3.2) scale(.8)"><path style="fill:var(--logo-fg)" d="M16 3A13 13 0 1 1 8.4 26.5L4 29l1.2-5.8A13 13 0 0 1 16 3z"/><circle cx="16" cy="16" r="4.4" style="fill:var(--logo-bg)"/><circle cx="16" cy="16" r="1.3" style="fill:var(--logo-fg)"/></g></svg><span>Healing Beats</span></a>
+    <nav class="nav" aria-label="Main"><a href="#">For Hospitals</a><a href="#">Volunteer</a><a href="#">Impact</a><a href="#">About</a></nav>
+    <a class="btn btn--accent" href="#">Donate</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><ul><li><a href="#">For Hospitals</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Impact</a></li><li><a href="#">About</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
+  <section class="mission">
+    <div class="wrap">
+      <h1>Healing Beats is <em>creating humanizing healthcare experiences</em> through music and companionship.</h1>
+      <div class="top-paths"><a class="btn btn--primary" href="#">For Hospitals</a><a class="btn btn--dark" href="#">Volunteer</a></div>
+      <figure>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/eiKWuePIR6Q?rel=0" title="Healing Beats at UnityPoint Health – Meriter (video, 76 seconds)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <figcaption class="credit">Video: UnityPoint Health</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="choose">
+    <div class="wrap">
+      <h2>Choose your path</h2>
+      <p>Bring the program to your hospital, or join it at the bedside.</p>
+      <div class="paths">
+        <article class="pcard"><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 42V14l16-8 16 8v28"/><path d="M4 42h40M20 42v-9h8v9M24 15v10M19 20h10"/></svg><h3>For Hospitals</h3><p>A turnkey, white-label volunteer program that feels like your hospital’s own. Low cost, high impact, low burden on staff.</p><a class="btn btn--primary" href="#">For Hospitals</a></article>
+        <article class="pcard"><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="14" r="7"/><path d="M10 42c1.5-9 7-14 14-14s12.5 5 14 14"/></svg><h3>Volunteer</h3><p>Visit patients, play the song they ask for, and listen to the stories it brings back. Most volunteers are college and pre-health students.</p><a class="btn btn--primary" href="#">Volunteer</a></article>
+        <article class="pcard pcard--small"><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M24 41C12 33 6 26 6 18a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 8-6 15-18 23z"/></svg><h3>Donate</h3><p>We’re a registered 501(c)(3). Donations are tax-deductible.</p><a class="btn btn--dark" href="#">Donate</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="work">
+    <div class="wrap">
+      <h2>Our work so far</h2>
+      <ul class="stats " aria-label="Impact so far">
+  <li><strong>5</strong><span>hospitals partnered</span></li>
+  <li><strong>50</strong><span>volunteers trained</span></li>
+  <li><strong>2,000+</strong><span>hours with patients</span></li>
+</ul>
+      <div class="pitch"><p>Together, we can bring a song to every bedside.</p><a class="btn btn--accent" href="#">Donate</a></div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2>Three problems, one program</h2>
+      <div class="why__grid">
+        <ul class="probs"><li><b>Patients</b><p>Loneliness and anxiety during a hospital stay.</p><p><strong>A song they chose, and someone who stays to listen.</strong></p></li><li><b>Volunteers</b><p>Dissatisfaction and anxiety: not knowing what to say or do in a patient’s room.</p><p><strong>The music gives them a natural way to start a conversation.</strong></p></li><li><b>Nurses</b><p>Overburdened, with little time for patients’ emotional and social needs.</p><p><strong>Trained volunteers take on that time at the bedside.</strong></p></li></ul>
+        <div><h3>How a visit works</h3><ol class="steps">
+  <li><div><h4>Knock and introduce yourself</h4><p>The volunteer knocks, says who they are, and asks if it’s all right to come in.</p></div></li>
+  <li><div><h4>Ask what they’d like to hear</h4><p>The patient picks the song. The volunteer plays it from a phone through a small Bluetooth speaker.</p></div></li>
+  <li><div><h4>Sit and listen</h4><p>Then the volunteer sits down and listens to the stories that song brings back.</p></div></li>
+</ol></div>
+      </div>
+      <p class="todo" style="margin-top:var(--s-6)">Source for outcomes – TODO(Jake)</p>
+    </div>
+  </section>
+
+  <figure class="quote">
+    <div class="wrap">
+      <blockquote>“Thank you for spending time with me today.”</blockquote>
+      <p>A medical-surgical patient in Michigan hadn’t heard “Stardust” by Nat King Cole in about 15 years. When it played, they sang along.</p>
+      <figcaption>Patient, medical-surgical unit, Michigan, 2019</figcaption>
+    </div>
+  </figure>
+
+  <section class="partner">
+    <div class="wrap">
+      <h2>For medical facilities</h2>
+      <div class="partner__grid">
+        <div>
+          <p class="lede">Healing Beats is turnkey and white-label: the program runs under your hospital’s name and feels like your own.</p>
+          <div style="margin-top:var(--s-5)"><ul class="ticks"><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Volunteer training built on six years of experience</span></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Guidance on recruiting, training and launch</span></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Materials branded with your hospital’s name and style</span></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ongoing consultation</span></li></ul></div>
+          <p style="margin-top:var(--s-6)"><a class="btn btn--primary" href="#">For Hospitals</a></p>
+        </div>
+        <div>
+          <div class="ph" role="img" aria-label="Placeholder for a real program photo">Real program photo – TODO(Jake)</div>
+          <div class="vol"><h3>From a volunteer</h3><p>For an undergraduate volunteer in Wisconsin, connecting with patients drives their goal of becoming a physician who pairs compassion with clinical skill.</p><p class="small" style="font-weight:700">Undergraduate volunteer, Wisconsin, 2025</p><p style="margin-top:var(--s-4)"><a class="btn btn--dark" href="#">Volunteer</a></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-label="Start a chapter">
+    <div class="wrap"><p>Want Healing Beats in your community? <span class="todo">TODO(Jake): chapter details.</span></p><a href="#">Start a chapter <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div>
+      <a class="brand" href="#"><svg class="logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" style="fill:var(--logo-bg)"/><g transform="translate(3.2 3.2) scale(.8)"><path style="fill:var(--logo-fg)" d="M16 3A13 13 0 1 1 8.4 26.5L4 29l1.2-5.8A13 13 0 0 1 16 3z"/><circle cx="16" cy="16" r="4.4" style="fill:var(--logo-bg)"/><circle cx="16" cy="16" r="1.3" style="fill:var(--logo-fg)"/></g></svg><span>Healing Beats</span></a>
+      <p style="margin-top:1rem;max-width:22rem">Creating humanizing healthcare experiences through music and companionship.</p>
+    </div>
+    <nav aria-label="Footer"><ul class="ftr__links">
+      <li><a href="#">For Hospitals</a></li><li><a href="#">Volunteer</a></li>
+      <li><a href="#">How a visit works</a></li><li><a href="#">About</a></li>
+      <li><a href="#">Start a chapter</a></li><li><a href="#">Donate</a></li>
+    </ul></nav>
+    <div>
+      <p style="font-weight:700">Contact</p>
+      <p><a href="#">jake.nitzkin@healingbeatsvolunteers.org</a></p>
+      <p>Founder: Jake Nitzkin, RN</p>
+      <p class="todo" style="margin-top:.75rem">Mailing list – TODO(Jake)</p>
+    </div>
+  </div>
+  <div class="wrap ftr__legal">
+    <p>Healing Beats Volunteers is a registered 501(c)(3) nonprofit. EIN 84-3530929. Donations are tax-deductible.</p>
+  </div>
+</footer>
+</body>
+</html>
