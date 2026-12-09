@@ -19,6 +19,8 @@ const { hero, film, visit, proof, problems, hospitals, volunteers, closing } = p
 const heroPhoto = photo(hero.photo);
 const story = proof.story;
 const homeStory = (await getStories()).find((s) => s.show_on_home);
+// Short hero lines stay on one line each on wide screens; longer ones may wrap.
+const shortHero = hero.line_one.length <= 20 && hero.line_two.length <= 20;
 ---
 <Base title={page.seo.title} description={page.seo.description}>
   <!-- 1. Opening -->
@@ -36,7 +38,7 @@ const homeStory = (await getStories()).find((s) => s.show_on_home);
       {HERO_VIDEO && <video class="hero__video" src={url(HERO_VIDEO)} poster={heroPhoto.src} autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>}
     </div>
     <div class="hero__body wrap">
-      <h1 class="hero__title">
+      <h1 class:list={['hero__title', { 'hero__title--short': shortHero }]}>
         <span>{hero.line_one}</span>
         <span class="lit">{hero.line_two}</span>
       </h1>
@@ -301,7 +303,7 @@ const homeStory = (await getStories()).find((s) => s.show_on_home);
     .hero__title {
       font-size: 5.5rem;
     }
-    .hero__title span {
+    .hero__title--short span {
       white-space: nowrap;
     }
   }

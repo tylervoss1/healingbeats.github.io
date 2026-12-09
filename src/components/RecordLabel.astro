@@ -11,8 +11,10 @@ interface Props {
 }
 const { song, artist, note, rim } = Astro.props;
 const rimText = `${rim} • ${rim} • `.toUpperCase();
+// Longer song names get smaller type so they stay inside the label.
+const size = song.length > 15 ? 'long' : song.length > 10 ? 'mid' : 'short';
 ---
-<div class="rlabel" data-progress role="img" aria-label={`Record label: ${song} by ${artist}. ${note}.`}>
+<div class:list={['rlabel', `rlabel--${size}`]} data-progress role="img" aria-label={`Record label: ${song} by ${artist}. ${note}.`}>
   <svg class="rlabel__spin" viewBox="0 0 200 200" aria-hidden="true">
     <circle cx="100" cy="100" r="100" fill="#1a1210" />
     <g fill="none" stroke="#33282a" stroke-width="1.1">
@@ -79,6 +81,13 @@ const rimText = `${rim} • ${rim} • `.toUpperCase();
     font-size: 21cqw;
     line-height: 0.9;
     text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .rlabel--mid .rlabel__face strong {
+    font-size: 15cqw;
+  }
+  .rlabel--long .rlabel__face strong {
+    font-size: 11.5cqw;
   }
   .rlabel__face span:not(.rlabel__hole) {
     font-weight: 700;
