@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Homepage mockups | Healing Beats</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("img/archivo-latin.woff2") format("woff2")}
+:root{--red:#c5281c;--red-deep:#a41f15;--ink:#1a1210;--ivory:#fff6e0;--yellow:#ffc531;--paper:#fffdf6;--gutter:clamp(1rem,.4rem + 2.6vw,2.5rem)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#e9e9e7;color:var(--ink);font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between;padding:1.5rem var(--gutter) 1rem}
+.top h1{font-stretch:66%;font-weight:900;font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1;text-transform:uppercase}
+.top p{margin-top:.4rem;max-width:44rem}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:99px;padding:3px;background:var(--paper)}
+.toggle button{min-height:2.75rem;min-width:6.5rem;padding:0 1.1rem;border:0;border-radius:99px;background:transparent;font:inherit;font-weight:800;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
+.row{display:flex;gap:1.5rem;overflow-x:auto;padding:1rem var(--gutter) 2.5rem;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter)}
+.card{flex:none;width:var(--card-w);scroll-snap-align:start;display:grid;gap:.75rem;align-content:start}
+.card h2{font-stretch:75%;font-weight:800;font-size:1.25rem;line-height:1.15;min-height:3.9rem}
+.card h2 span{display:block;font-size:.875rem;font-weight:600;font-stretch:100%;color:#4a3f3a}
+.frame{position:relative;width:var(--card-w);height:var(--frame-h);overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgb(26 18 16/.15),0 18px 30px -20px rgb(26 18 16/.5)}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;width:var(--vw);height:calc(var(--frame-h) / var(--scale));transform:scale(var(--scale))}
+.open{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:800;color:var(--red-deep)}
+.notes{display:grid;gap:.35rem;font-size:.95rem}
+p{text-wrap:pretty}
+.notes b{font-weight:800}
+.source{font-size:.8125rem;color:#4a3f3a}
+/* Desktop: 1280px-wide pages scaled to fit a 400px card */
+body{--card-w:400px;--vw:1280px;--scale:.3125;--frame-h:620px}
+body.is-mobile{--card-w:390px;--vw:390px;--scale:1;--frame-h:760px}
+@media (max-width:30em){body{--card-w:calc(100vw - 2*var(--gutter));--scale:calc((100vw - 2*var(--gutter)) / 1280px)}body.is-mobile{--card-w:calc(100vw - 2*var(--gutter));--scale:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Healing Beats homepage mockups</h1>
+    <p>Five layouts, each borrowing the structure of one reference site and filled with Healing Beats content. Throwaway drafts: links go nowhere and anything missing is marked TODO(Jake).</p>
+  </div>
+  <div class="toggle" role="group" aria-label="Preview size">
+    <button type="button" data-size="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-size="mobile" aria-pressed="false">Mobile</button>
+  </div>
+</header>
+
+<main class="row">
+  <article class="card">
+    <h2>1. Musicians On Call layout<span>Big-number hero, quote cards, donate band with form</span></h2>
+    <div class="frame"><iframe src="01-musicians-on-call.html" title="Mockup 1: layout after Musicians On Call" loading="lazy"></iframe></div>
+    <a class="open" href="01-musicians-on-call.html" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Works well:</b> leads with proof (2,000+ hours) and a real photo, then gives hospitals a full, confident section of their own. The donate band with a form right on the page makes giving one step.</p>
+      <p><b>Weakness:</b> a utility bar plus a busy nav is built for a large national charity; for a small program it adds clutter before the two paths.</p>
+    </div>
+    <p class="source">Reference studied live (musiciansoncall.org).</p>
+  </article>
+
+  <article class="card">
+    <h2>2. Project Sunshine layout<span>Mission over video, “choose your path” cards, oversized numbers</span></h2>
+    <div class="frame"><iframe src="02-project-sunshine.html" title="Mockup 2: layout after Project Sunshine" loading="lazy"></iframe></div>
+    <a class="open" href="02-project-sunshine.html" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Works well:</b> the clearest audience split of the five. Hospitals and volunteers get equal cards right after the mission, and the dedicated “for medical facilities” block speaks to administrators.</p>
+      <p><b>Weakness:</b> the opening is a long sentence and a video, with no photo or human moment above the fold, and the mission statement takes up most of a phone screen before anything else appears.</p>
+    </div>
+    <p class="source">Reference studied live (projectsunshine.org).</p>
+  </article>
+
+  <article class="card">
+    <h2>3. Music &amp; Memory layout<span>“Get Certified”-style hero, repeated call-to-action band</span></h2>
+    <div class="frame"><iframe src="03-music-and-memory.html" title="Mockup 3: layout after Music &amp; Memory" loading="lazy"></iframe></div>
+    <a class="open" href="03-music-and-memory.html" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Works well:</b> frames Healing Beats as a program hospitals adopt, with a four-step “how your hospital gets started” model. That is the clearest growth story for decision-makers.</p>
+      <p><b>Weakness:</b> leaning this hard on the hospital pitch makes the volunteer path feel secondary, and students are the bigger audience on phones.</p>
+    </div>
+    <p class="source">Reference studied live (musicandmemory.org).</p>
+  </article>
+
+  <article class="card">
+    <h2>4. AGS CoCare: HELP layout<span>Text-led, clinical, evidence table and resource cards</span></h2>
+    <div class="frame"><iframe src="04-cocare-help.html" title="Mockup 4: layout after AGS CoCare: HELP" loading="lazy"></iframe></div>
+    <a class="open" href="04-cocare-help.html" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Works well:</b> reads like a clinical program a nurse leader can take to a committee: a facts box, a problem-and-response table, a visit protocol and a case note.</p>
+      <p><b>Weakness:</b> the dry, document-like tone undersells the warmth that makes Healing Beats memorable, and it will feel thin until there are outcome measures and citations to fill it.</p>
+    </div>
+    <p class="source">Reference studied live (help.agscocare.org; rendered in a browser because the page is built with JavaScript).</p>
+  </article>
+
+  <article class="card">
+    <h2>5. Hearts Need Art layout<span>Warm, story-led, pill buttons and a wall of voices</span></h2>
+    <div class="frame"><iframe src="05-hearts-need-art.html" title="Mockup 5: layout after Hearts Need Art" loading="lazy"></iframe></div>
+    <a class="open" href="05-hearts-need-art.html" target="_blank" rel="noopener">Open full screen →</a>
+    <div class="notes">
+      <p><b>Works well:</b> closest to Healing Beats in size and spirit. It is friendly for students, the film is front and centre, and the wall of voices will grow naturally as Jake collects stories.</p>
+      <p><b>Weakness:</b> the community tone and many small buttons do the least to convince a hospital administrator; the quote wall looks empty until there are more than two real quotes.</p>
+    </div>
+    <p class="source">Reference studied live (heartsneedart.org).</p>
+  </article>
+</main>
+
+<script>
+  const buttons = document.querySelectorAll('.toggle button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mobile = button.dataset.size === 'mobile';
+      document.body.classList.toggle('is-mobile', mobile);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    });
+  }
+</script>
+</body>
+</html>
