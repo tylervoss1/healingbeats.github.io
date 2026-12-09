@@ -1,13 +1,14 @@
-# Volunteer story.
-# Edited in Pages CMS (see EDITING.md). The site's build checks every value against src/content.config.ts.
-first_name: ''
+first_name: ""
 role: Undergraduate volunteer
 place: Wisconsin
 year: 2025
 quote: ensuring that every patient feels valued and understood.
-story: Connecting with patients is what drives this volunteer’s interest in medicine, and their goal of becoming a physician who pairs compassion with clinical skill,
-photo: ''
-photo_alt: ''
+story: >-
+  Connecting with patients is what drives this volunteer’s interest in medicine,
+  and their goal of becoming a physician who pairs compassion with clinical
+  skill,
+photo: ""
+photo_alt: ""
 show_on_home: true
-visible: true
+visible: false
 order: 1
