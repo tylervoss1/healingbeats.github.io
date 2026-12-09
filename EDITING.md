@@ -31,6 +31,7 @@ On the left side you'll see a menu:
   - **Volunteer stories**: quotes from volunteers
   - **Partner hospitals**: hospitals listed on the For Hospitals page
   - **Hospital questions**: the questions and answers on the For Hospitals page
+- **Drafts → Homepage drafts**: other versions of the Home page to try out (see section 7).
 - **Photos**: every picture the website uses.
 
 Each page form reads top to bottom, in the same order as the page itself. Every box has a short label and, often, a line of help text underneath.
@@ -122,7 +123,23 @@ The partner hospital list stays hidden until at least one hospital is added and 
 
 ---
 
-## 7. What you can't change here
+## 7. Trying other versions of the Home page
+
+Under **Drafts → Homepage drafts** you can make other versions of the Home page to compare, without touching the real one.
+
+1. Click **Add a draft** and give it a name, for example "Volunteer-first headline".
+2. Fill in **only what you want to change**. Anything you leave blank is taken from the live Home page, so a draft can be as small as one new headline.
+3. Click **Save**. After 1 to 3 minutes the draft is on the website at **/drafts/** plus its name, for example `…/drafts/volunteer-first-headline/`. Every draft is listed at `…/drafts/`.
+
+Drafts have a yellow bar at the top so nobody mistakes them for the real page. They are hidden from Google and not linked anywhere, so only people you send the link to will see them.
+
+**To make a draft the real Home page,** copy its words into the **Home page** form and save. Then delete the draft or keep it for later.
+
+If a draft has a mistake (for example a headline that's too long), its link shows what to fix. The rest of the website keeps working.
+
+---
+
+## 8. What you can't change here
 
 To keep the website looking right, these are fixed and can only be changed by Tyler:
 
@@ -138,7 +155,7 @@ Two settings in **Site settings** say "Ask Tyler before changing": the **donatio
 
 ---
 
-## 8. If something looks wrong
+## 9. If something looks wrong
 
 - **Nothing changed on the website?** Wait 3 minutes, then refresh the page. On a phone, close and reopen the browser tab.
 - **The change didn't appear at all, even after 10 minutes?** The website double-checks every save. If something is missing or too long, it keeps showing the last good version and doesn't publish the new one. Open the page you edited, look for a box marked in red, fix it and save again. If you can't spot it, tell Tyler which page you edited.

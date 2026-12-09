@@ -94,9 +94,8 @@ const site = defineCollection({
   }),
 });
 
-const home = defineCollection({
-  loader: single('pages/home.yml'),
-  schema: z.object({
+/** Everything on the Home page. Drafts (below) are checked against this too, after merging. */
+export const homeSchema = z.object({
     seo,
     hero: z.object({
       line_one: req(24),
@@ -132,6 +131,25 @@ const home = defineCollection({
     }),
     volunteers: z.object({ heading: headline(), intro: req(300), button: req(24) }),
     closing: z.object({ heading: req(40), body: req(300), button: req(24) }),
+});
+
+const home = defineCollection({
+  loader: single('pages/home.yml'),
+  schema: homeSchema,
+});
+
+/**
+ * Homepage drafts: alternative versions of the Home page, each published at
+ * /drafts/<file-name>/ and kept out of search. Every Home page field is
+ * optional here: anything left blank uses the live Home page's value. The
+ * merged result is checked against `homeSchema` when the draft page is built
+ * (see src/pages/drafts/[slug].astro).
+ */
+const homeDrafts = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/home-drafts' }),
+  schema: z.looseObject({
+    name: req(60),
+    notes: opt(300),
   }),
 });
 
@@ -251,4 +269,4 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { site, home, hospitals, volunteer, donate, about, stories, partners, faqs };
+export const collections = { site, home, homeDrafts, hospitals, volunteer, donate, about, stories, partners, faqs };

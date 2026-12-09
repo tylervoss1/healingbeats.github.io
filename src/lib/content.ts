@@ -50,3 +50,33 @@ export type Story = CollectionEntry<'stories'>['data'];
 /** "Maya, Undergraduate volunteer, Wisconsin, 2025", or without the name when it's blank. */
 export const storyByline = (story: Story) =>
   [story.first_name, story.role, story.place, String(story.year)].filter(Boolean).join(', ');
+
+export type HomeData = CollectionEntry<'home'>['data'];
+
+const isBlank = (value: unknown) =>
+  value === undefined ||
+  value === null ||
+  (typeof value === 'string' && value.trim() === '') ||
+  (Array.isArray(value) && value.length === 0);
+
+/**
+ * Lay a homepage draft over the live Home page. Blank values in the draft
+ * (empty text, empty lists, untouched sections) keep the live value. A list
+ * that is filled in replaces the live list as a whole.
+ */
+export function mergeDraft(base: unknown, draft: unknown): unknown {
+  if (isBlank(draft)) return base;
+  if (Array.isArray(draft) || typeof draft !== 'object' || draft === null) return draft;
+  if (typeof base !== 'object' || base === null || Array.isArray(base)) return draft;
+  // A two-colour headline is one unit: a new headline with a blank highlight
+  // means "no highlight", not "keep the old highlighted words".
+  const d = draft as Record<string, unknown>;
+  if ('text' in d && Object.keys(d).every((key) => key === 'text' || key === 'highlight')) {
+    return isBlank(d.text) ? base : { text: d.text, ...(isBlank(d.highlight) ? {} : { highlight: d.highlight }) };
+  }
+  const merged: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [key, value] of Object.entries(draft as Record<string, unknown>)) {
+    merged[key] = mergeDraft((base as Record<string, unknown>)[key], value);
+  }
+  return merged;
+}

@@ -1,0 +1,40 @@
+---
+/**
+ * One homepage draft from src/content/home-drafts/, laid over the live Home
+ * page and published at /drafts/<file-name>/. Edited in Pages CMS under
+ * Drafts → Homepage drafts. Never linked from the site and never indexed.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HomePage from '../../components/HomePage.astro';
+import { homeSchema } from '../../content.config';
+import { getSingle, mergeDraft, type HomeData } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const drafts = await getCollection('homeDrafts');
+  return drafts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { name, notes, ...overrides } = entry.data;
+const live = await getSingle('home');
+const result = homeSchema.safeParse(mergeDraft(live, overrides));
+// A broken draft shows its problems on its own page instead of stopping the
+// build, so it can never hold up changes to the real site.
+const problems = result.success ? [] : result.error.issues.map((issue) => `${issue.path.join(' → ')}: ${issue.message}`);
+if (!result.success) console.warn(`Homepage draft "${name}" (${entry.id}.yml) has problems:\n  ${problems.join('\n  ')}`);
+const page = result.success ? (result.data as HomeData) : undefined;
+---
+{page ? (
+  <HomePage page={page} draft={{ name, notes }} />
+) : (
+  <Base title={`Draft: ${name}`} description="Homepage draft with problems." noindex>
+    <section class="section on-ivory">
+      <div class="wrap stack">
+        <h1>This draft needs a fix</h1>
+        <p class="lede">The homepage draft “{name}” has these problems. Fix them in Pages CMS under Drafts → Homepage drafts.</p>
+        <ul>{problems.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </section>
+  </Base>
+)}

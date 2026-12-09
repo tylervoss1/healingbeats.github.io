@@ -1,0 +1,455 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import type { HomeData } from '../lib/content';
+import SelectButton from '../components/SelectButton.astro';
+import Film from '../components/Film.astro';
+import Deck from '../components/Deck.astro';
+import RecordLabel from '../components/RecordLabel.astro';
+import Icon from '../components/Icon.astro';
+import StepList from '../components/StepList.astro';
+import ProblemRows from '../components/ProblemRows.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Headline from '../components/Headline.astro';
+import { HERO_VIDEO } from '../config';
+import { url, ROUTES } from '../lib/url';
+import { getStories, photo, storyByline } from '../lib/content';
+
+/**
+ * The home page layout. Rendered by src/pages/index.astro (the live home page)
+ * and by src/pages/drafts/[slug].astro (homepage drafts from Pages CMS).
+ */
+interface Props {
+  page: HomeData;
+  /** Set on drafts: shows a small "draft" bar and keeps the page out of search. */
+  draft?: { name: string; notes?: string };
+}
+const { page, draft } = Astro.props;
+const { hero, film, visit, proof, problems, hospitals, volunteers, closing } = page;
+const heroPhoto = photo(hero.photo);
+const story = proof.story;
+const homeStory = (await getStories()).find((s) => s.show_on_home);
+// Short hero lines stay on one line each on wide screens; longer ones may wrap.
+const shortHero = hero.line_one.length <= 20 && hero.line_two.length <= 20;
+---
+<Base title={page.seo.title} description={page.seo.description} noindex={Boolean(draft)}>
+  {draft && (
+    <aside class="draft-bar" aria-label="Draft notice">
+      <div class="wrap draft-bar__inner">
+        <p><b>Homepage draft:</b> {draft.name}{draft.notes && <span class="draft-bar__notes"> · {draft.notes}</span>}</p>
+        <p><a href={url('/drafts/')}>All drafts</a> · <a href={url('/')}>Live homepage</a></p>
+      </div>
+    </aside>
+  )}
+  <!-- 1. Opening -->
+  <section class="hero on-red">
+    <div class="hero__photo">
+      <Image
+        src={heroPhoto}
+        alt={hero.photo_alt}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 56.25em) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        quality={62}
+      />
+      {HERO_VIDEO && <video class="hero__video" src={url(HERO_VIDEO)} poster={heroPhoto.src} autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>}
+    </div>
+    <div class="hero__body wrap">
+      <h1 class:list={['hero__title', { 'hero__title--short': shortHero }]}>
+        <span>{hero.line_one}</span>
+        <span class="lit">{hero.line_two}</span>
+      </h1>
+      <p class="lede hero__lede">{hero.intro}</p>
+      <div class="hero__choices">
+        <SelectButton href={url(ROUTES.hospitals)} label={hero.hospital_button} />
+        <SelectButton href={url(ROUTES.volunteer)} label={hero.volunteer_button} />
+      </div>
+    </div>
+    {hero.photo_credit && <p class="hero__credit">{hero.photo_credit}</p>}
+  </section>
+
+  <!-- 2. The film -->
+  <section class="section on-ink film-sec">
+    <div class="wrap film-sec__grid">
+      <div class="stack film-sec__copy" data-reveal>
+        <h2><Headline {...film.heading} /></h2>
+        <p class="lede">{film.intro}</p>
+      </div>
+      <div class="film-sec__film" data-reveal="right">
+        <Film />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How a visit works -->
+  <section class="section on-ivory visit" id="how-it-works">
+    <div class="wrap visit__grid">
+      <div>
+        <h2 data-reveal>{visit.heading}</h2>
+        <div class="visit__steps"><StepList steps={visit.steps} /></div>
+      </div>
+      <div class="visit__deck" data-reveal="right" style="--i:1">
+        <Deck label="Their song" sublabel="Side A" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Proof -->
+  <section class="section on-red proof" id="stardust">
+    <div class="wrap">
+      <h2 class="figures proof__figures" data-reveal>
+        {proof.stats.map((item) => (
+          <span><b>{item.value}</b> {item.label}</span>
+        ))}
+      </h2>
+
+      <div class="proof__story">
+        <div class="proof__label" data-reveal="left">
+          <RecordLabel
+            song={story.song}
+            artist={story.artist}
+            note={`Requested ${story.year}`}
+            rim={`Requested at the bedside • ${story.setting.split(/\s*,\s*/).join(' • ')}`}
+          />
+        </div>
+        <figure class="proof__quote" data-reveal style="--i:1">
+          <p class="lede">{story.intro}</p>
+          <blockquote class="quote">“{story.quote}”</blockquote>
+          <figcaption class="quote-by">Patient, {story.setting}, {story.year}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Who it helps -->
+  <section class="section on-ivory helps">
+    <div class="wrap">
+      <h2 data-reveal><Headline {...problems.heading} /></h2>
+      <ProblemRows rows={problems.items} />
+    </div>
+  </section>
+
+  <!-- 6. For hospitals: words left, quote right -->
+  <section class="section on-ink duo">
+    <div class="wrap duo__grid">
+      <div class="stack duo__words" data-reveal="left">
+        <h2><Headline {...hospitals.heading} /></h2>
+        <p class="lede">{hospitals.intro}</p>
+        <ul class="ticks duo__list">
+          {hospitals.included.map((item) => <li><Icon name="check" /><span>{item}</span></li>)}
+        </ul>
+        <p><a class="key" href={url(ROUTES.hospitals)}>{hospitals.button} <Icon name="arrow" /></a></p>
+      </div>
+      <figure class="duo__voice" data-reveal="right" style="--i:1">
+        <span class="strip-art duo__strip">
+          <span class="strip">
+            <span class="strip__line">A program offered by</span>
+            <span class="strip__band">Your hospital</span>
+            <span class="strip__line">to make your stay more comfortable</span>
+          </span>
+        </span>
+        <blockquote class="quote">“{hospitals.quote}”</blockquote>
+        <figcaption class="quote-by">{hospitals.quote_caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. For volunteers: quote left, words right -->
+  <section class:list={['section', 'on-ivory', 'duo', 'duo--flip', { 'duo--solo': !homeStory }]}>
+    <div class="wrap duo__grid">
+      <div class="stack duo__words" data-reveal="right">
+        <h2><Headline {...volunteers.heading} /></h2>
+        <p class="lede">{volunteers.intro}</p>
+        <p><a class="key key--ink" href={url(ROUTES.volunteer)}>{volunteers.button} <Icon name="arrow" /></a></p>
+      </div>
+      {homeStory && (
+        <figure class="duo__voice" data-reveal="left" style="--i:1">
+          {homeStory.photo && (
+            <Image class="duo__photo" src={photo(homeStory.photo)} alt={homeStory.photo_alt ?? ''} widths={[160, 320]} sizes="10rem" quality={70} />
+          )}
+          {homeStory.story && <p class="lede">{homeStory.story}</p>}
+          <blockquote class="quote">“{homeStory.quote}”</blockquote>
+          <figcaption class="quote-by">{storyByline(homeStory)}</figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <!-- 8. Donate -->
+  <CtaBand
+    tone="yellow"
+    center
+    title={closing.heading}
+    body={closing.body}
+    href={url(ROUTES.donate)}
+    label={closing.button}
+  />
+</Base>
+
+<style>
+  /* ---------- Draft bar (drafts only) ---------- */
+  .draft-bar {
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 0.875rem;
+    padding-block: 0.6rem;
+  }
+  .draft-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+  .draft-bar a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: clip;
+  }
+  .hero__photo {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: min(27.5rem, 54svh);
+    background: var(--red);
+  }
+  .hero__photo :global(img),
+  .hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    mix-blend-mode: multiply;
+    filter: grayscale(1) contrast(1.08);
+  }
+  .hero__video {
+    position: absolute;
+    inset: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__video {
+      display: none;
+    }
+  }
+  /* Print screen and the melt into solid red */
+  .hero__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(197 40 28 / 0) 30%, rgb(197 40 28 / 0.82) 68%, var(--red) 94%),
+      radial-gradient(circle, rgb(94 15 12 / 0.55) 0.9px, transparent 1.3px) 0 0 / 5px 5px;
+  }
+  .hero__body {
+    position: relative;
+    padding-top: min(13.5rem, 25svh);
+    padding-bottom: var(--s-6);
+  }
+  .hero__title {
+    font-size: var(--text-hero);
+    line-height: 0.88;
+  }
+  .hero__title span {
+    display: block;
+  }
+  .hero__lede {
+    margin-top: var(--s-4);
+  }
+  .hero__choices {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-5);
+  }
+  .hero__credit {
+    position: absolute;
+    top: 0.6rem;
+    right: var(--gutter);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title span,
+    .hero__lede,
+    .hero__choices {
+      animation: rise 0.9s var(--ease-out) backwards;
+    }
+    .hero__title span:nth-child(2) { animation-delay: 0.1s; }
+    .hero__lede { animation-delay: 0.2s; }
+    .hero__choices { animation-delay: 0.3s; }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  @media (min-width: 56.25em) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      min-height: min(47rem, calc(100svh - var(--header-h) - 3.5rem));
+    }
+    .hero__photo {
+      position: relative;
+      grid-column: 2;
+      grid-row: 1;
+      height: auto;
+    }
+    .hero__photo :global(img) {
+      position: absolute;
+      inset: 0;
+      object-position: 38% 30%;
+    }
+    .hero__photo::after {
+      background:
+        linear-gradient(to right, var(--red) 0, rgb(197 40 28 / 0) 34%),
+        radial-gradient(circle, rgb(94 15 12 / 0.55) 1px, transparent 1.5px) 0 0 / 6px 6px;
+    }
+    .hero__body {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      width: auto;
+      margin: 0;
+      padding: var(--s-7) var(--s-6) var(--s-7) max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    }
+    .hero__choices {
+      grid-template-columns: 1fr 1fr;
+      max-width: 44rem;
+    }
+    .hero__choices :global(.select__label) {
+      font-size: 1.5rem;
+    }
+    .hero__credit {
+      top: auto;
+      bottom: 0.75rem;
+    }
+  }
+  @media (min-width: 75em) {
+    .hero {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+    .hero__title {
+      font-size: 5.5rem;
+    }
+    .hero__title--short span {
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- The film ---------- */
+  .film-sec__grid {
+    display: grid;
+    gap: var(--s-6);
+  }
+  @media (min-width: 56.25em) {
+    .film-sec__grid {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      align-items: center;
+      gap: var(--s-8);
+    }
+  }
+
+  /* ---------- How a visit works ---------- */
+  .visit__grid {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .visit__steps {
+    margin-top: var(--s-6);
+  }
+  .visit__deck {
+    display: grid;
+    justify-items: center;
+  }
+  @media (min-width: 56.25em) {
+    .visit__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: var(--s-8);
+    }
+    .visit__deck {
+      justify-items: end;
+    }
+  }
+
+  /* ---------- Proof ---------- */
+  .proof__story {
+    margin-top: var(--s-7);
+    display: grid;
+    gap: var(--s-6);
+    justify-items: start;
+  }
+  .proof__label {
+    width: min(100%, 21rem);
+  }
+  .proof__quote .quote {
+    margin-top: var(--s-5);
+    max-width: 18ch;
+  }
+  @media (min-width: 56.25em) {
+    .proof__figures {
+      font-size: var(--text-hero);
+    }
+    .proof__story {
+      grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--s-8);
+    }
+    .proof__label {
+      width: 100%;
+    }
+  }
+
+  /* ---------- Hospitals and volunteers: one alternating pattern ---------- */
+  .duo__grid {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .duo__list {
+    margin-block: var(--s-5);
+  }
+  .duo__strip {
+    display: block;
+    max-width: 19rem;
+    margin-bottom: var(--s-6);
+    transform: rotate(-2.5deg);
+  }
+  .duo__strip .strip__band {
+    font-size: 2rem;
+  }
+  .duo--solo .duo__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duo--solo .duo__words {
+    max-width: 44rem;
+  }
+  .duo__voice :global(.duo__photo) {
+    width: 7rem;
+    height: 7rem;
+    margin-bottom: var(--s-5);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--yellow);
+  }
+  .duo__voice .lede + .quote {
+    margin-top: var(--s-4);
+  }
+  @media (min-width: 56.25em) {
+    .duo__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: var(--s-8);
+    }
+    .duo--flip .duo__words {
+      order: 2;
+    }
+  }
+</style>

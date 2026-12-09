@@ -10,8 +10,10 @@ import archivoUrl from '../assets/fonts/archivo-latin.woff2?url';
 interface Props {
   title: string;
   description: string;
+  /** Keep this page out of search even after launch (used by homepage drafts). */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const site = await getSingle('site');
 const fullTitle = Astro.url.pathname === url('/') ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -41,7 +43,7 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!ALLOW_INDEXING && <meta name="robots" content="noindex" />}
+    {(!ALLOW_INDEXING || noindex) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#c5281c" />
     <link rel="icon" href={url('/icon.svg')} type="image/svg+xml" />
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />

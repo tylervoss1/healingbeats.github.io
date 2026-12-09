@@ -1,0 +1,39 @@
+---
+/** A plain list of homepage drafts, for sharing. Never linked from the site and never indexed. */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const drafts = (await getCollection('homeDrafts')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title="Homepage drafts" description="Alternative versions of the Home page, for review." noindex>
+  <section class="section on-ivory">
+    <div class="wrap stack">
+      <h1>Homepage drafts</h1>
+      <p class="lede">Alternative versions of the Home page, for review. Anything a draft leaves blank uses the live Home page.</p>
+      <ul class="drafts">
+        <li><a href={url('/')}><b>Live homepage</b></a></li>
+        {drafts.map((d) => (
+          <li>
+            <a href={url(`/drafts/${d.id}/`)}><b>{d.data.name}</b></a>
+            {d.data.notes && <span> · {d.data.notes}</span>}
+          </li>
+        ))}
+      </ul>
+      {drafts.length === 0 && <p>No drafts yet. Add one in Pages CMS under Drafts → Homepage drafts.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .drafts {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+    font-size: 1.125rem;
+  }
+  .drafts a {
+    color: inherit;
+  }
+</style>

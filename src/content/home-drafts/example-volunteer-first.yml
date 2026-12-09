@@ -1,0 +1,7 @@
+# Example homepage draft. Only the fields below differ from the live Home page;
+# everything else is taken from src/content/pages/home.yml.
+name: Example – volunteer-first headline
+notes: Same page, with the opening aimed at student volunteers. Delete or edit freely.
+hero:
+  line_one: Be the visit
+  line_two: they remember.

@@ -1051,3 +1051,324 @@ content:
             label: Show on the website
             type: boolean
             default: true
+
+  # Homepage drafts: generated from the Home page form above, with every field
+  # optional (blank = use the live Home page). If you change the Home page form,
+  # change this one to match. See src/pages/drafts/[slug].astro.
+  - name: drafts
+    label: Drafts
+    type: group
+    items:
+    - name: home_drafts
+      label: Homepage drafts
+      icon: Home01
+      type: collection
+      path: src/content/home-drafts
+      format: yaml
+      filename: '{primary}.yml'
+      create:
+        label: Add a draft
+      view:
+        fields:
+        - name
+        - notes
+        primary: name
+      fields:
+      - name: name
+        label: Draft name
+        description: 'For example "Volunteer-first headline". Also sets the draft''s link: yoursite/drafts/volunteer-first-headline/. Fill in only what you want to change below; anything left blank uses the live Home page. Drafts are hidden from Google and not linked anywhere. All drafts are listed at yoursite/drafts/.'
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: notes
+        label: Notes
+        description: Optional. What this draft is trying, shown in a yellow bar at the top of the draft.
+        type: text
+        options:
+          maxlength: 300
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+        - name: line_one
+          label: Headline, first line
+          description: White. Keep under 20 characters so it stays on one line on big screens.
+          type: string
+          options:
+            maxlength: 24
+        - name: line_two
+          label: Headline, second line
+          description: Yellow. Keep under 20 characters.
+          type: string
+          options:
+            maxlength: 24
+        - name: intro
+          label: Sentence under the headline
+          type: text
+          options:
+            maxlength: 200
+        - name: hospital_button
+          label: Button for hospitals
+          type: string
+          options:
+            maxlength: 40
+        - name: volunteer_button
+          label: Button for volunteers
+          type: string
+          options:
+            maxlength: 40
+        - name: photo
+          label: Background photo
+          description: Shown in red and grey behind the headline. Use a wide photo at least 1600 pixels across, with no patient faces.
+          type: image
+          options:
+            media: photos
+        - name: photo_alt
+          label: Photo description
+          description: Describe the photo for people who can't see it, in one sentence.
+          type: string
+          options:
+            maxlength: 160
+        - name: photo_credit
+          label: Photo credit
+          description: 'Optional. For example "Photo: UnityPoint Health".'
+          type: string
+          options:
+            maxlength: 60
+      - name: film
+        label: The film
+        description: The video itself is set in Site settings.
+        type: object
+        fields:
+        - type: object
+          label: Headline
+          fields:
+          - name: text
+            label: Headline
+            type: string
+            options:
+              maxlength: 40
+          - name: highlight
+            label: Highlighted words
+            description: Optional. Shown right after the headline in the accent colour (yellow or red, depending on the section).
+            type: string
+            options:
+              maxlength: 40
+          name: heading
+        - name: intro
+          label: Sentence beside the film
+          type: text
+          options:
+            maxlength: 200
+      - name: visit
+        label: How a visit works
+        description: These steps also appear on the Volunteer and About pages.
+        type: object
+        fields:
+        - name: heading
+          label: Headline
+          type: string
+          options:
+            maxlength: 40
+        - name: steps
+          label: Steps
+          component: titled_item
+          list:
+            max: 5
+            collapsible:
+              collapsed: true
+              summary: '{index}. {title}'
+      - name: proof
+        label: Numbers and the Stardust story
+        type: object
+        fields:
+        - name: stats
+          label: Big numbers
+          description: Also shown on the For Hospitals page.
+          component: figure_item
+          list:
+            max: 4
+            collapsible:
+              collapsed: true
+              summary: '{value} {label}'
+        - name: story
+          label: Patient story
+          description: Also used on the Donate page.
+          type: object
+          fields:
+          - name: song
+            label: Song
+            description: Shown on the round record label. Under 10 characters looks best.
+            type: string
+            options:
+              maxlength: 20
+          - name: artist
+            label: Artist
+            type: string
+            options:
+              maxlength: 40
+          - name: year
+            label: Year
+            type: number
+            options:
+              min: 1900
+              max: 2100
+          - name: setting
+            label: Where it happened
+            description: For example "Medical-surgical unit, Michigan". Also printed around the record label.
+            type: string
+            options:
+              maxlength: 50
+          - name: intro
+            label: The story, in a sentence or two
+            type: text
+            options:
+              maxlength: 300
+          - name: quote
+            label: What the patient said
+            description: Without quotation marks; the site adds them. Under 120 characters reads best, because quotes are set very large.
+            type: text
+            options:
+              maxlength: 180
+      - name: problems
+        label: Three problems, one program
+        description: Also shown on the About page.
+        type: object
+        fields:
+        - type: object
+          label: Headline
+          fields:
+          - name: text
+            label: Headline
+            type: string
+            options:
+              maxlength: 40
+          - name: highlight
+            label: Highlighted words
+            description: Optional. Shown right after the headline in the accent colour (yellow or red, depending on the section).
+            type: string
+            options:
+              maxlength: 40
+          name: heading
+        - name: items
+          label: The three columns
+          component: problem_item
+          list:
+            max: 3
+            collapsible:
+              collapsed: true
+              summary: '{who}'
+      - name: hospitals
+        label: For hospitals section
+        type: object
+        fields:
+        - type: object
+          label: Headline
+          fields:
+          - name: text
+            label: Headline
+            type: string
+            options:
+              maxlength: 40
+          - name: highlight
+            label: Highlighted words
+            description: Optional. Shown right after the headline in the accent colour (yellow or red, depending on the section).
+            type: string
+            options:
+              maxlength: 40
+          name: heading
+        - name: intro
+          label: Paragraph
+          type: text
+          options:
+            maxlength: 300
+        - name: included
+          label: What's included (ticked list)
+          type: string
+          list:
+            max: 6
+          options:
+            maxlength: 120
+        - name: button
+          label: Button label
+          type: string
+          options:
+            maxlength: 24
+        - name: quote
+          label: Quote
+          description: Without quotation marks. Under 120 characters reads best.
+          type: text
+          options:
+            maxlength: 180
+        - name: quote_caption
+          label: Line under the quote
+          type: string
+          options:
+            maxlength: 80
+      - name: volunteers
+        label: For volunteers section
+        description: The quote beside it comes from the first volunteer story with "Show on home page" switched on.
+        type: object
+        fields:
+        - type: object
+          label: Headline
+          fields:
+          - name: text
+            label: Headline
+            type: string
+            options:
+              maxlength: 40
+          - name: highlight
+            label: Highlighted words
+            description: Optional. Shown right after the headline in the accent colour (yellow or red, depending on the section).
+            type: string
+            options:
+              maxlength: 40
+          name: heading
+        - name: intro
+          label: Paragraph
+          type: text
+          options:
+            maxlength: 300
+        - name: button
+          label: Button label
+          type: string
+          options:
+            maxlength: 24
+      - name: closing
+        label: Donate band at the bottom
+        type: object
+        fields:
+        - name: heading
+          label: Headline
+          type: string
+          options:
+            maxlength: 40
+        - name: body
+          label: Paragraph
+          type: text
+          options:
+            maxlength: 300
+        - name: button
+          label: Button label
+          type: string
+          options:
+            maxlength: 24
+      - type: object
+        label: Search and sharing
+        description: How this page appears in Google results and when the link is shared.
+        fields:
+        - name: title
+          label: Page title
+          description: Shown in the browser tab and as the blue link in Google. Keep under 60 characters if you can.
+          type: string
+          options:
+            maxlength: 80
+        - name: description
+          label: Short description
+          description: The grey text under the link in Google. One or two sentences.
+          type: text
+          options:
+            maxlength: 200
+        name: seo
