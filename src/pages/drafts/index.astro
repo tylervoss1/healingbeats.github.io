@@ -5,6 +5,15 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 
 const drafts = (await getCollection('homeDrafts')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+// Hand-built static drafts in public/drafts/<slug>/ (outside Pages CMS).
+const styleDrafts = [
+  { slug: 'musicians-on-call-style', name: 'Musicians On Call style', note: 'deep green, cream and yellow; big-number hero' },
+  { slug: 'project-sunshine-style', name: 'Project Sunshine style', note: 'white, magenta and yellow; “choose your path” cards' },
+  { slug: 'music-and-memory-style', name: 'Music & Memory style', note: 'soft grey with a blue, purple and orange button trio' },
+  { slug: 'cocare-help-style', name: 'AGS CoCare: HELP style', note: 'navy and pale blue; clinical and evidence-led' },
+  { slug: 'hearts-need-art-style', name: 'Hearts Need Art style', note: 'bright teal with yellow pill buttons; story-led' },
+];
 ---
 <Base title="Homepage drafts" description="Alternative versions of the Home page, for review." noindex>
   <section class="section on-ivory">
@@ -21,6 +30,18 @@ const drafts = (await getCollection('homeDrafts')).sort((a, b) => a.data.name.lo
         ))}
       </ul>
       {drafts.length === 0 && <p>No drafts yet. Add one in Pages CMS under Drafts → Homepage drafts.</p>}
+
+      <h2>Layout and colour drafts</h2>
+      <p>Five homepage layouts, each with the structure and look of one reference site. Static pages, not editable in Pages CMS.</p>
+      <ul class="drafts">
+        <li><a href={url('/drafts/compare/')}><b>Compare all five side by side</b></a></li>
+        {styleDrafts.map((d) => (
+          <li>
+            <a href={url(`/drafts/${d.slug}/`)}><b>{d.name}</b></a>
+            <span> · {d.note}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
